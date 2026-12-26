@@ -1,0 +1,2501 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Isam Zarrok | Senior QA &amp; Test Automation Engineer</title>
+  <meta name="description" content="Senior QA &amp; Test Automation Engineer in Copenhagen, DK. Turning risk and behavior into clear evidence.">
+  <meta name="theme-color" content="#F4F2EC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141715" media="(prefers-color-scheme: dark)">
+  <!-- Dynamic favicon synced from the single-source-of-truth IZ monogram -->
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='10' width='16' height='16' fill='%2324332A'/%3E%3Cpolygon points='6,46 22,30 22,68 68,26 32,26 48,10 92,10 92,26 24,90 6,90' fill='%2324332A'/%3E%3Cpolygon points='44,90 60,74 92,74 92,90' fill='%2324332A'/%3E%3C/svg%3E">
+
+  <!-- Blocking no-flash theme & language initialization -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("iz_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = (savedTheme === "dark" || savedTheme === "light") ? savedTheme : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+
+        var savedLang = localStorage.getItem("iz_lang");
+        var lang = (savedLang === "da" || savedLang === "en") ? savedLang : "en";
+        document.documentElement.lang = lang;
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+        document.documentElement.lang = "en";
+      }
+    })();
+  </script>
+
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS — Scandinavian Archival Gallery Aesthetic
+       Warm bone (#F4F2EC), crisp paper (#FAF9F5), deep moss (#24332A).
+       Zero external dependencies; system font stacks only.
+       ===================================================================== */
+    :root {
+      --bg: #F4F2EC;
+      --surface: #EAE6DC;
+      --card: #FAF9F5;
+      --border: #D9D3C7;
+      --border-strong: #BCB4A4;
+      --text: #1B1E1B;
+      --muted: #555B55;
+      --accent: #24332A;
+      --accent-hover: #18231C;
+      --accent-contrast: #F4F2EC;
+      --pill-bg: #E7EBE6;
+      --pill-border: #C7D0C6;
+      --dial-ring: #ECE8DF;
+      --focus-ring: #24332A;
+      --shadow-soft: 0 14px 36px rgba(27, 30, 27, 0.12);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+      --max-w: 1120px;
+      --header-h: 72px;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-pill: 9999px;
+      --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #141715;
+      --surface: #1D221E;
+      --card: #1A1E1B;
+      --border: #2E3530;
+      --border-strong: #444E47;
+      --text: #EAE6DD;
+      --muted: #A4AAA5;
+      --accent: #95B09F;
+      --accent-hover: #AEC6B7;
+      --accent-contrast: #141715;
+      --pill-bg: #1E2822;
+      --pill-border: #334238;
+      --dial-ring: #1A1F1B;
+      --focus-ring: #95B09F;
+      --shadow-soft: 0 18px 44px rgba(0, 0, 0, 0.5);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color var(--transition), color var(--transition);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 1rem;
+      z-index: 1000;
+      padding: 0.75rem 1.25rem;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: var(--radius-pill);
+      transition: top 150ms ease;
+    }
+    .skip-link:focus {
+      top: 1rem;
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    .mono { font-family: var(--font-mono); }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding-inline: 1.5rem;
+    }
+
+    /* =====================================================================
+       STICKY HEADER (Non-overlapping 3-column CSS Grid)
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-h);
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .header-inner {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      height: 100%;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 34px;
+      display: block;
+      color: var(--text);
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      min-width: 0;
+    }
+
+    .nav-link {
+      position: relative;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.35rem 0.1rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color var(--transition);
+    }
+    .nav-link:hover,
+    .nav-link[aria-current="true"] { color: var(--text); }
+    .nav-link[aria-current="true"]::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -4px;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.28rem 0.62rem;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background-color var(--transition), color var(--transition);
+    }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .theme-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+    }
+    .theme-btn:hover {
+      background: var(--surface);
+      transform: rotate(15deg);
+    }
+
+    /* =====================================================================
+       BUTTONS & ICONS
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.35rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+      white-space: nowrap;
+      font-family: var(--font-sans);
+    }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover { background: var(--surface); }
+
+    .btn-sm {
+      padding: 0.48rem 1rem;
+      font-size: 0.8rem;
+    }
+
+    .icon-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+    .icon-link:hover { color: var(--text); }
+    .icon-svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       SECTIONS & EDITORIAL TWO-COLUMN LAYOUT
+       ===================================================================== */
+    .section {
+      padding-block: 4.5rem;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: var(--header-h);
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: minmax(210px, 260px) 1fr;
+      gap: 2.25rem 3.5rem;
+      align-items: start;
+    }
+
+    .section-head {
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      margin: 0 0 0.65rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0 0 1.25rem;
+    }
+
+    /* =====================================================================
+       HERO & INTERACTIVE 6-STEP SVG TESTING CYCLE
+       ===================================================================== */
+    .hero {
+      padding-block: 4rem 4.5rem;
+      border-top: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 3rem 4rem;
+      align-items: center;
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.3rem 0.8rem;
+      border-radius: var(--radius-pill);
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+      margin: 0 0 1.25rem;
+      color: var(--text);
+    }
+
+    .hero-intro {
+      font-size: 1.02rem;
+      line-height: 1.62;
+      color: var(--muted);
+      max-width: 44ch;
+      margin: 0 0 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.4rem;
+    }
+
+    .hero-socials {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .cycle-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .cycle-dial {
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: var(--dial-ring);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .cycle-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .cycle-node {
+      cursor: pointer;
+      outline: none;
+    }
+    .cycle-node circle.node-bg {
+      fill: var(--card);
+      stroke: var(--border-strong);
+      stroke-width: 1.25;
+      transition: fill var(--transition), stroke var(--transition);
+    }
+    .cycle-node circle.node-core {
+      fill: var(--accent);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .cycle-node text.node-num {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      fill: var(--muted);
+      transition: fill var(--transition);
+    }
+    .cycle-node text.node-label {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--muted);
+      transition: fill var(--transition);
+    }
+    .cycle-node:hover circle.node-bg,
+    .cycle-node:focus-visible circle.node-bg,
+    .cycle-node.is-active circle.node-bg {
+      stroke: var(--accent);
+      stroke-width: 1.6;
+      fill: var(--card);
+    }
+    .cycle-node.is-active circle.node-core { opacity: 1; }
+    .cycle-node:hover text.node-num,
+    .cycle-node:hover text.node-label,
+    .cycle-node:focus-visible text.node-num,
+    .cycle-node:focus-visible text.node-label,
+    .cycle-node.is-active text.node-num,
+    .cycle-node.is-active text.node-label { fill: var(--text); }
+    .cycle-node circle.node-focus { fill: none; opacity: 0; }
+    .cycle-node:focus-visible circle.node-focus {
+      stroke: var(--focus-ring);
+      stroke-width: 2;
+      opacity: 1;
+    }
+
+    .cycle-center-title {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      fill: var(--text);
+    }
+    .cycle-center-sub {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      fill: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .cycle-center-count {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      fill: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    .cycle-panel-stack {
+      display: grid;
+      width: 100%;
+      max-width: 390px;
+      margin-top: 1.35rem;
+      padding: 1.15rem 1.25rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    .cycle-panel {
+      grid-area: 1 / 1;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(4px);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+    .cycle-panel.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .cycle-panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0.3rem 0 0.35rem;
+      color: var(--text);
+    }
+    .cycle-panel-desc {
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0;
+    }
+    .cycle-hint {
+      width: 100%;
+      max-width: 390px;
+      margin: 0.75rem 0 0;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    /* =====================================================================
+       SECTION 01 · ABOUT
+       ===================================================================== */
+    .about-copy p {
+      margin: 0 0 1.15rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 64ch;
+    }
+    .about-copy p:first-child { color: var(--text); }
+    .about-copy p:last-child { margin-bottom: 0; }
+
+    /* =====================================================================
+       SECTION 02 · APPROACH
+       ===================================================================== */
+    .philosophy-quote {
+      margin: 0 0 2rem;
+      padding: 1.15rem 1.4rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 1.04rem;
+      line-height: 1.6;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .principles-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+    }
+    .principle-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+    }
+    .principle-card h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin: 0 0 0.3rem;
+      color: var(--text);
+    }
+    .principle-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .craft-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin-bottom: 1.75rem;
+    }
+    .craft-col h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 0.35rem 0 0.85rem;
+      color: var(--text);
+    }
+    .craft-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .craft-list li {
+      position: relative;
+      padding-left: 1rem;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .craft-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .craft-list strong { color: var(--text); font-weight: 600; }
+
+    .approach-bridge {
+      font-style: italic;
+      font-size: 0.96rem;
+      color: var(--text);
+      margin: 0 0 2rem;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .vs-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1.25rem;
+      align-items: center;
+    }
+    .vs-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      height: 100%;
+    }
+    .vs-card h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin: 0.45rem 0 0.55rem;
+      color: var(--text);
+    }
+    .vs-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+    .vs-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* =====================================================================
+       SECTION 03 · SELECTED WORK
+       ===================================================================== */
+    .specimen-list { border-top: 1px solid var(--border); }
+    .specimen-row {
+      display: grid;
+      grid-template-columns: 32px 1fr auto;
+      gap: 1rem 1.25rem;
+      align-items: center;
+      padding-block: 1.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .specimen-num {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .specimen-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+    .specimen-title { font-size: 1rem; font-weight: 700; margin: 0; }
+    .specimen-chip {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      padding: 0.16rem 0.52rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .specimen-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    /* Native <dialog> Modal */
+    dialog.specimen-dialog {
+      width: min(92vw, 720px);
+      max-height: 86vh;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--card);
+      color: var(--text);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+    dialog.specimen-dialog::backdrop {
+      background: rgba(20, 23, 21, 0.65);
+      backdrop-filter: blur(4px);
+    }
+    .dialog-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .dialog-title { margin: 0.25rem 0 0; font-size: 1.2rem; font-weight: 700; }
+    .dialog-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .dialog-close:hover { background: var(--bg); }
+    .dialog-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      max-height: calc(86vh - 92px);
+      font-size: 0.92rem;
+    }
+    .dialog-body h4 {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 1.25rem 0 0.45rem;
+    }
+    .dialog-body h4:first-child { margin-top: 0; }
+    .dialog-body p { margin: 0 0 0.75rem; color: var(--text); }
+    .dialog-code {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: var(--text);
+      margin: 0.75rem 0 0;
+      white-space: pre;
+    }
+
+    /* =====================================================================
+       SECTION 04 · EXPERIENCE
+       ===================================================================== */
+    .exp-list { border-top: 1px solid var(--border); }
+    .exp-item { border-bottom: 1px solid var(--border); }
+    .exp-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 1.15rem 0;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+    .exp-trigger:hover .exp-role { color: var(--accent); }
+    .exp-role { font-size: 0.96rem; font-weight: 700; transition: color var(--transition); }
+    .exp-company { font-weight: 500; color: var(--muted); }
+    .exp-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    .exp-icon {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      line-height: 1;
+      width: 14px;
+      text-align: center;
+      transition: transform var(--transition);
+    }
+    .exp-trigger[aria-expanded="true"] .exp-icon { transform: rotate(45deg); }
+    .exp-panel[hidden] { display: none; }
+    .exp-panel-inner { padding-bottom: 1.15rem; }
+    .exp-desc {
+      margin: 0 0 0.85rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 65ch;
+      padding-right: 1rem;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.2rem 0.58rem;
+      border-radius: var(--radius-pill);
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .see-more-bar {
+      margin-top: 1.35rem;
+      display: flex;
+      justify-content: flex-start;
+    }
+    .collapsible-block[hidden] { display: none; }
+
+    /* =====================================================================
+       SECTION 05 · REFERENCES
+       ===================================================================== */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .ref-grid-extra {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+    .ref-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.45rem;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.1rem;
+    }
+    .ref-proof {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+    .ref-glyph {
+      font-family: Georgia, serif;
+      font-size: 1.65rem;
+      line-height: 1;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    .ref-quote {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+    .ref-author {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* =====================================================================
+       SECTION 06 · SKILLS & CERTIFICATIONS
+       ===================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.75rem 2.5rem;
+      padding-bottom: 2.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .skill-cat h3 { font-size: 0.96rem; font-weight: 700; margin: 0 0 0.45rem; color: var(--text); }
+    .skill-cat p { margin: 0; font-size: 0.88rem; line-height: 1.6; color: var(--muted); }
+
+    .certs-block { padding-top: 2rem; }
+    .certs-label { display: block; margin-bottom: 0.85rem; }
+    .cert-list { border-top: 1px solid var(--border); }
+    .cert-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .cert-name { font-size: 0.96rem; font-weight: 700; margin: 0 0 0.15rem; color: var(--text); }
+    .cert-sub { font-size: 0.84rem; color: var(--muted); margin: 0; }
+    .cert-date {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       SECTION 07 · CONTACT & FOOTER
+       ===================================================================== */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.38rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text);
+      margin-bottom: 1.1rem;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .contact-text {
+      margin: 0 0 1.45rem;
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 52ch;
+    }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-block: 2.25rem 2.75rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.5rem 2.5rem;
+    }
+    .footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      max-width: 58ch;
+    }
+    .footer-brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1rem;
+    }
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .footer-logo { width: 28px; height: 25px; display: block; color: var(--text); }
+    .footer-copy { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); margin: 0; }
+    .footer-a11y-quote {
+      margin: 0;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .footer-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding-top: 0.25rem;
+    }
+    .footer-right a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .footer-right a:hover { color: var(--text); }
+
+    /* =====================================================================
+       RESPONSIVE
+       ===================================================================== */
+    @media (max-width: 980px) {
+      .header-inner { grid-template-columns: auto auto; justify-content: space-between; }
+      .main-nav { display: none; }
+      .hero-grid, .section-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .section-head { position: static; }
+      .ref-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      .principles-row, .craft-grid, .skills-grid, .ref-grid, .ref-grid-extra { grid-template-columns: 1fr; }
+      .vs-grid { grid-template-columns: 1fr; }
+      .vs-badge { margin-inline: auto; }
+      .specimen-row { grid-template-columns: 1fr; gap: 0.65rem; align-items: start; }
+      .exp-trigger { flex-direction: column; gap: 0.35rem; }
+      .cert-row { flex-direction: column; gap: 0.25rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Single-source-of-truth SVG <symbol> definitions -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <symbol id="iz-monogram" viewBox="0 0 100 100">
+        <rect x="6" y="10" width="16" height="16" fill="currentColor"/>
+        <polygon points="6,46 22,30 22,68 68,26 32,26 48,10 92,10 92,26 24,90 6,90" fill="currentColor"/>
+        <polygon points="44,90 60,74 92,74 92,90" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <a href="#main" class="skip-link" data-i18n="skip">Skip to content</a>
+
+  <!-- STICKY 3-COLUMN HEADER (Standalone IZ monogram, no text wordmark) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Isam Zarrok Home" data-i18n-aria="homeAria">
+        <svg class="brand-logo" width="38" height="34" aria-hidden="true">
+          <use href="#iz-monogram"></use>
+        </svg>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation" data-i18n-aria="navAria">
+        <a href="#about" class="nav-link" data-i18n="navAbout">About</a>
+        <a href="#approach" class="nav-link" data-i18n="navApproach">Approach</a>
+        <a href="#work" class="nav-link" data-i18n="navWork">Work</a>
+        <a href="#experience" class="nav-link" data-i18n="navExperience">Experience</a>
+        <a href="#references" class="nav-link" data-i18n="navReferences">References</a>
+        <a href="#skills" class="nav-link" data-i18n="navSkills">Skills</a>
+        <a href="#contact" class="nav-link" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-toggle" role="group" aria-label="Language switch" data-i18n-aria="langGroupAria">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="da" aria-pressed="false">DA</button>
+        </div>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle dark mode" data-i18n-aria="themeAria" aria-pressed="false">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="location-pill" data-i18n="heroLocation">Copenhagen, DK</span>
+          <h1 class="hero-title" data-i18n="heroTitle">testing as art, science &amp; craft.</h1>
+          <p class="hero-intro" data-i18n="heroIntro">Senior QA &amp; Test Automation Engineer turning risk and behavior into clear evidence.</p>
+
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary" data-i18n="heroCta">Selected work →</a>
+            <div class="hero-socials">
+              <a href="https://www.linkedin.com/" class="icon-link" target="_blank" rel="noopener noreferrer">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                <span>LinkedIn</span>
+              </a>
+              <span aria-hidden="true">/</span>
+              <a href="https://github.com/" class="icon-link" target="_blank" rel="noopener noreferrer">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 6-Step SVG Testing Cycle -->
+        <div class="cycle-wrapper">
+          <div class="cycle-dial">
+            <svg class="cycle-svg" viewBox="0 0 360 360" role="group" aria-label="Interactive 6-step testing cycle" data-i18n-aria="cycleAria">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                </marker>
+              </defs>
+
+              <circle cx="180" cy="180" r="108" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 5"/>
+
+              <g fill="none" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="4 4" color="var(--muted)">
+                <path d="M 205 74 A 108 108 0 0 1 264 114" marker-end="url(#arrow)"/>
+                <path d="M 284 148 A 108 108 0 0 1 284 212" marker-end="url(#arrow)"/>
+                <path d="M 264 246 A 108 108 0 0 1 205 286" marker-end="url(#arrow)"/>
+                <path d="M 155 286 A 108 108 0 0 1 96 246" marker-end="url(#arrow)"/>
+                <path d="M 76 212 A 108 108 0 0 1 76 148" marker-end="url(#arrow)"/>
+                <path d="M 96 114 A 108 108 0 0 1 155 74" marker-end="url(#arrow)"/>
+              </g>
+
+              <circle cx="180" cy="180" r="54" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+              <text x="180" y="170" text-anchor="middle" class="cycle-center-title" data-i18n="dialTitle">testing</text>
+              <text x="180" y="186" text-anchor="middle" class="cycle-center-sub" data-i18n="dialSub">art · science</text>
+              <text x="180" y="204" text-anchor="middle" class="cycle-center-count" id="dialCount">01 / 06</text>
+
+              <g class="cycle-node is-active" data-step="0" tabindex="0" role="button" aria-pressed="true" aria-label="01 Frame">
+                <circle class="node-focus" cx="180" cy="72" r="18"/>
+                <circle class="node-bg" cx="180" cy="72" r="12"/>
+                <circle class="node-core" cx="180" cy="72" r="4"/>
+                <text x="180" y="42" text-anchor="middle" class="node-num">01</text>
+                <text x="180" y="54" text-anchor="middle" class="node-label" data-i18n="step0Label">Frame</text>
+              </g>
+
+              <g class="cycle-node" data-step="1" tabindex="0" role="button" aria-pressed="false" aria-label="02 Model">
+                <circle class="node-focus" cx="274" cy="126" r="18"/>
+                <circle class="node-bg" cx="274" cy="126" r="12"/>
+                <circle class="node-core" cx="274" cy="126" r="4"/>
+                <text x="302" y="122" text-anchor="start" class="node-num">02</text>
+                <text x="302" y="135" text-anchor="start" class="node-label" data-i18n="step1Label">Model</text>
+              </g>
+
+              <g class="cycle-node" data-step="2" tabindex="0" role="button" aria-pressed="false" aria-label="03 Explore">
+                <circle class="node-focus" cx="274" cy="234" r="18"/>
+                <circle class="node-bg" cx="274" cy="234" r="12"/>
+                <circle class="node-core" cx="274" cy="234" r="4"/>
+                <text x="302" y="230" text-anchor="start" class="node-num">03</text>
+                <text x="302" y="243" text-anchor="start" class="node-label" data-i18n="step2Label">Explore</text>
+              </g>
+
+              <g class="cycle-node" data-step="3" tabindex="0" role="button" aria-pressed="false" aria-label="04 Experiment">
+                <circle class="node-focus" cx="180" cy="288" r="18"/>
+                <circle class="node-bg" cx="180" cy="288" r="12"/>
+                <circle class="node-core" cx="180" cy="288" r="4"/>
+                <text x="180" y="318" text-anchor="middle" class="node-num">04</text>
+                <text x="180" y="331" text-anchor="middle" class="node-label" data-i18n="step3Label">Experiment</text>
+              </g>
+
+              <g class="cycle-node" data-step="4" tabindex="0" role="button" aria-pressed="false" aria-label="05 Check">
+                <circle class="node-focus" cx="86" cy="234" r="18"/>
+                <circle class="node-bg" cx="86" cy="234" r="12"/>
+                <circle class="node-core" cx="86" cy="234" r="4"/>
+                <text x="58" y="230" text-anchor="end" class="node-num">05</text>
+                <text x="58" y="243" text-anchor="end" class="node-label" data-i18n="step4Label">Check</text>
+              </g>
+
+              <g class="cycle-node" data-step="5" tabindex="0" role="button" aria-pressed="false" aria-label="06 Report">
+                <circle class="node-focus" cx="86" cy="126" r="18"/>
+                <circle class="node-bg" cx="86" cy="126" r="12"/>
+                <circle class="node-core" cx="86" cy="126" r="4"/>
+                <text x="58" y="122" text-anchor="end" class="node-num">06</text>
+                <text x="58" y="135" text-anchor="end" class="node-label" data-i18n="step5Label">Report</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="cycle-panel-stack" aria-live="polite">
+            <div class="cycle-panel is-visible" data-panel="0">
+              <span class="eyebrow" data-i18n="step0Cat">01 · CONTEXT</span>
+              <h2 class="cycle-panel-title" data-i18n="step0Title">Frame</h2>
+              <p class="cycle-panel-desc" data-i18n="step0Desc">Clarify the mission, users, and immediate risks so testing follows context rather than rigid scripts.</p>
+            </div>
+            <div class="cycle-panel" data-panel="1">
+              <span class="eyebrow" data-i18n="step1Cat">02 · STRUCTURE</span>
+              <h2 class="cycle-panel-title" data-i18n="step1Title">Model</h2>
+              <p class="cycle-panel-desc" data-i18n="step1Desc">Map data flows, integrations, boundaries, and state transitions to surface blind spots before release.</p>
+            </div>
+            <div class="cycle-panel" data-panel="2">
+              <span class="eyebrow" data-i18n="step2Cat">03 · INVESTIGATION</span>
+              <h2 class="cycle-panel-title" data-i18n="step2Title">Explore</h2>
+              <p class="cycle-panel-desc" data-i18n="step2Desc">Time-boxed charters let human curiosity probe accessibility, edge cases, and unexpected user flows.</p>
+            </div>
+            <div class="cycle-panel" data-panel="3">
+              <span class="eyebrow" data-i18n="step3Cat">04 · PROBES</span>
+              <h2 class="cycle-panel-title" data-i18n="step3Title">Experiment</h2>
+              <p class="cycle-panel-desc" data-i18n="step3Desc">Rapid hypotheses test how the system bends under invalid inputs, latency, and fragile seams.</p>
+            </div>
+            <div class="cycle-panel" data-panel="4">
+              <span class="eyebrow" data-i18n="step4Cat">05 · AUTOMATION</span>
+              <h2 class="cycle-panel-title" data-i18n="step4Title">Check</h2>
+              <p class="cycle-panel-desc" data-i18n="step4Desc">Focused API and UI checks run in CI to catch regressions fast while humans explore deeper risks.</p>
+            </div>
+            <div class="cycle-panel" data-panel="5">
+              <span class="eyebrow" data-i18n="step5Cat">06 · EVIDENCE</span>
+              <h2 class="cycle-panel-title" data-i18n="step5Title">Report</h2>
+              <p class="cycle-panel-desc" data-i18n="step5Desc">Risk-framed findings and reproducible traces help leads decide what to fix and when to ship.</p>
+            </div>
+          </div>
+
+          <p class="cycle-hint" data-i18n="cycleHint">Click a step to lock · Hover to preview</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 · ABOUT -->
+    <section id="about" class="section">
+      <div class="container section-grid">
+        <div class="section-head">
+          <span class="sec-num">01</span>
+          <h2 class="section-title" data-i18n="aboutTitle">About</h2>
+        </div>
+
+        <div class="about-copy">
+          <p data-i18n="aboutP1">I am Isam Zarrok, a QA and test automation engineer with over twelve years of experience working primarily with agile web and SaaS teams.</p>
+          <p data-i18n="aboutP2">Quality is a shared team responsibility. Tools perform checks while humans perform testing, and my role is to give stakeholders honest evidence about how the product behaves.</p>
+          <p data-i18n="aboutP3">I combine active, human-led investigation with disciplined UI and API automation so pipelines catch regressions while judgment guides deeper exploration.</p>
+          <p data-i18n="aboutP4">Joining early alongside developers, designers, and product owners keeps assumptions cheap to change. To me, testing is ongoing investigation rather than a sprint-end sign-off.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · APPROACH -->
+    <section id="approach" class="section">
+      <div class="container section-grid">
+        <div class="section-head">
+          <span class="sec-num">02</span>
+          <h2 class="section-title" data-i18n="approachTitle">Approach</h2>
+          <p class="section-subtitle" data-i18n="approachSub">Balancing craft and structure across external user risk and internal engineering confidence.</p>
+        </div>
+
+        <div>
+          <blockquote class="philosophy-quote" data-i18n="philosophyQuote">“Human interaction and accessible software are core to how I work. Testing for me is never just about scripts passing. It is about deeply investigating the product to help ensure real people can actually trust and use what we build.”</blockquote>
+
+          <!-- Context-driven & investigation-first principles -->
+          <div class="principles-row">
+            <div class="principle-card">
+              <h3 data-i18n="pr1Title">Context over checklists</h3>
+              <p data-i18n="pr1Desc">Every product carries different risks. I adapt the strategy to the team, architecture, and users rather than forcing a generic template.</p>
+            </div>
+            <div class="principle-card">
+              <h3 data-i18n="pr2Title">Testing vs. checking</h3>
+              <p data-i18n="pr2Desc">Automated checks verify expected behavior quickly. Human testing is active learning that asks what could go wrong in the real world.</p>
+            </div>
+            <div class="principle-card">
+              <h3 data-i18n="pr3Title">Session-based charters</h3>
+              <p data-i18n="pr3Desc">Light, time-boxed charters keep exploratory work focused, auditable, and easy to share without burying engineers in paperwork.</p>
+            </div>
+            <div class="principle-card">
+              <h3 data-i18n="pr4Title">Evidence, not gatekeeping</h3>
+              <p data-i18n="pr4Desc">My job is to illuminate the true state of the product so product owners and leads can make informed release decisions.</p>
+            </div>
+          </div>
+
+          <div class="craft-grid">
+            <div class="craft-col">
+              <span class="eyebrow" data-i18n="craftCat">CRAFT</span>
+              <h3 data-i18n="craftTitle">The art</h3>
+              <ul class="craft-list">
+                <li><strong data-i18n="art1Lead">Curiosity:</strong> <span data-i18n="art1Body">questioning unspoken assumptions and spotting edge cases happy paths miss.</span></li>
+                <li><strong data-i18n="art2Lead">Experimentation:</strong> <span data-i18n="art2Body">probing unexpected flows quickly to see how the system bends.</span></li>
+                <li><strong data-i18n="art3Lead">Judgment &amp; framing:</strong> <span data-i18n="art3Body">explaining defect impact clearly and deciding which AI-assisted checks merit trust.</span></li>
+              </ul>
+            </div>
+
+            <div class="craft-col">
+              <span class="eyebrow" data-i18n="sciCat">STRUCTURE</span>
+              <h3 data-i18n="sciTitle">The science</h3>
+              <ul class="craft-list">
+                <li><strong data-i18n="sci1Lead">Risk models:</strong> <span data-i18n="sci1Body">light structured risk models and clear test charters keep work repeatable and transparent.</span></li>
+                <li><strong data-i18n="sci2Lead">Coverage:</strong> <span data-i18n="sci2Body">boundary analysis, API suites, and telemetry show what was exercised.</span></li>
+                <li><strong data-i18n="sci3Lead">Falsification:</strong> <span data-i18n="sci3Body">exposing weaknesses early instead of merely confirming green runs.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="approach-bridge" data-i18n="approachBridge">Strong testing pairs context-driven human judgment with practical, repeatable evidence.</p>
+
+          <div class="vs-grid">
+            <div class="vs-card">
+              <span class="eyebrow" data-i18n="extCat">EXTERNAL · OUTSIDE-IN</span>
+              <h3 data-i18n="extTitle">Customer journeys &amp; business risk</h3>
+              <p data-i18n="extDesc">Critical flows, WCAG accessibility, and payment seams where failures directly erode customer trust.</p>
+            </div>
+
+            <span class="vs-badge" aria-hidden="true">vs.</span>
+
+            <div class="vs-card">
+              <span class="eyebrow" data-i18n="intCat">INTERNAL · INSIDE-OUT</span>
+              <h3 data-i18n="intTitle">Developer confidence &amp; release speed</h3>
+              <p data-i18n="intDesc">Targeting fragile integrations and CI checks where engineers hesitate so teams ship without drag.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · SELECTED WORK -->
+    <section id="work" class="section">
+      <div class="container section-grid">
+        <div class="section-head">
+          <span class="sec-num">03</span>
+          <h2 class="section-title" data-i18n="workTitle">Selected work</h2>
+          <p class="section-subtitle" data-i18n="workSub">SaaS QA specimens from strategy and exploration to automated regression.</p>
+        </div>
+
+        <div class="specimen-list">
+          <article class="specimen-row">
+            <span class="specimen-num">01</span>
+            <div>
+              <div class="specimen-title-row">
+                <h3 class="specimen-title" data-i18n="spec1Title">1-page Test Strategy</h3>
+                <span class="specimen-chip" data-i18n="spec1Meta">Strategy · 2 min</span>
+              </div>
+              <p class="specimen-desc" data-i18n="spec1Desc">Risk prioritization, human exploration vs. automated checks, and release criteria for a SaaS launch.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-open-specimen="0" data-i18n="inspectBtn">Inspect →</button>
+          </article>
+
+          <article class="specimen-row">
+            <span class="specimen-num">02</span>
+            <div>
+              <div class="specimen-title-row">
+                <h3 class="specimen-title" data-i18n="spec2Title">Exploratory Session Charter</h3>
+                <span class="specimen-chip" data-i18n="spec2Meta">Exploration · SBTM</span>
+              </div>
+              <p class="specimen-desc" data-i18n="spec2Desc">Time-boxed charter with mission, heuristics, risk areas, and structured notes.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-open-specimen="1" data-i18n="inspectBtn">Inspect →</button>
+          </article>
+
+          <article class="specimen-row">
+            <span class="specimen-num">03</span>
+            <div>
+              <div class="specimen-title-row">
+                <h3 class="specimen-title" data-i18n="spec3Title">Defect Investigation DEF 418</h3>
+                <span class="specimen-chip" data-i18n="spec3Meta">Cypress · API</span>
+              </div>
+              <p class="specimen-desc" data-i18n="spec3Desc">Minimal reproduction, root cause analysis, and a concise cy.request regression check.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-open-specimen="2" data-i18n="inspectBtn">Inspect →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · EXPERIENCE -->
+    <section id="experience" class="section">
+      <div class="container section-grid">
+        <div class="section-head">
+          <span class="sec-num">04</span>
+          <h2 class="section-title" data-i18n="expTitle">Experience</h2>
+          <p class="section-subtitle" data-i18n="expSub">12+ years across web and SaaS engineering teams.</p>
+          <button type="button" class="btn btn-outline btn-sm" id="toggleAllExp" aria-expanded="false" data-i18n="expandAll">Expand all</button>
+        </div>
+
+        <div>
+          <div class="exp-list" id="recentExpList"></div>
+
+          <div class="collapsible-block" id="earlierExpWrap" hidden>
+            <div id="earlierExpList"></div>
+          </div>
+
+          <div class="see-more-bar">
+            <button type="button" class="btn btn-outline btn-sm" id="toggleEarlierExp" aria-expanded="false" aria-controls="earlierExpWrap" data-i18n="seeMoreExp">See more · 5 earlier roles</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · REFERENCES -->
+    <section id="references" class="section">
+      <div class="container section-grid">
+        <div class="section-head">
+          <span class="sec-num">05</span>
+          <h2 class="section-title" data-i18n="refTitle">References</h2>
+          <p class="section-subtitle" data-i18n="refSub">Feedback from former managers, CTOs, and colleagues.</p>
+        </div>
+
+        <div>
+          <div class="ref-grid">
+            <figure class="ref-card">
+              <div>
+                <span class="ref-proof" data-i18n="ref1Proof">Built QA from zero</span>
+                <span class="ref-glyph" aria-hidden="true">“</span>
+                <blockquote class="ref-quote" data-i18n="ref1Quote">Isam is an absolute pleasure to work with. He has a great sense of detail and built a QA unit from scratch that has turned into a very smooth operation. He is patient, persistent, and communicates well with technical colleagues.</blockquote>
+              </div>
+              <figcaption class="ref-author" data-i18n="ref1Author">Former manager</figcaption>
+            </figure>
+
+            <figure class="ref-card">
+              <div>
+                <span class="ref-proof" data-i18n="ref2Proof">Direction under pressure</span>
+                <span class="ref-glyph" aria-hidden="true">“</span>
+                <blockquote class="ref-quote" data-i18n="ref2Quote">He has been an essential part of the team building up QA automation capabilities. He is a team player and really good at setting and maintaining direction even in the most stressful environment. He is a fast learner and a great educator of others.</blockquote>
+              </div>
+              <figcaption class="ref-author" data-i18n="ref2Author">Former manager, CTO</figcaption>
+            </figure>
+
+            <figure class="ref-card">
+              <div>
+                <span class="ref-proof" data-i18n="ref3Proof">Defect reduction</span>
+                <span class="ref-glyph" aria-hidden="true">“</span>
+                <blockquote class="ref-quote" data-i18n="ref3Quote">He has introduced an agile testing framework that works really well. Quality of the software has greatly improved, and bugs and errors dramatically reduced. Isam is deeply involved in the product, from early exploration all the way to release.</blockquote>
+              </div>
+              <figcaption class="ref-author" data-i18n="ref3Author">Former colleague</figcaption>
+            </figure>
+          </div>
+
+          <div class="collapsible-block" id="moreRefsWrap" hidden>
+            <div class="ref-grid-extra">
+              <figure class="ref-card">
+                <div>
+                  <span class="ref-proof" data-i18n="ref4Proof">Structured &amp; collaborative</span>
+                  <span class="ref-glyph" aria-hidden="true">“</span>
+                  <blockquote class="ref-quote" data-i18n="ref4Quote">Isam has very high work ethics and is extremely structured, thorough, and methodical. He plans his work well, so he can do deeply focused sessions and still be collaborative without losing sight of overall goals.</blockquote>
+                </div>
+                <figcaption class="ref-author" data-i18n="ref4Author">Former colleague</figcaption>
+              </figure>
+
+              <figure class="ref-card">
+                <div>
+                  <span class="ref-proof" data-i18n="ref5Proof">Scaling QA teams</span>
+                  <span class="ref-glyph" aria-hidden="true">“</span>
+                  <blockquote class="ref-quote" data-i18n="ref5Quote">It is very easy to work with Isam. He has a great sense of humor, excellent communication skills, and he is always there when you need him. I would never hesitate to recommend him to anyone looking to scale up or run a QA function.</blockquote>
+                </div>
+                <figcaption class="ref-author" data-i18n="ref5Author">Former colleague</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="see-more-bar">
+            <button type="button" class="btn btn-outline btn-sm" id="toggleMoreRefs" aria-expanded="false" aria-controls="moreRefsWrap" data-i18n="seeMoreRefs">See more · 2 more references</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · SKILLS & CERTIFICATIONS -->
+    <section id="skills" class="section">
+      <div class="container section-grid">
+        <div class="section-head">
+          <span class="sec-num">06</span>
+          <h2 class="section-title" data-i18n="skillsTitle">Skills &amp; Certifications</h2>
+        </div>
+
+        <div>
+          <div class="skills-grid">
+            <div class="skill-cat">
+              <h3 data-i18n="sk1Title">Testing craft</h3>
+              <p data-i18n="sk1Desc">Test strategy and planning, exploratory testing, regression, API and accessibility (WCAG 2.2) testing, quality gates, root cause analysis</p>
+            </div>
+            <div class="skill-cat">
+              <h3 data-i18n="sk2Title">Automation &amp; tooling</h3>
+              <p data-i18n="sk2Desc">Cypress, Playwright, TypeScript/JavaScript, Nightwatch.js, Cucumber, Postman, AI-assisted test generation</p>
+            </div>
+            <div class="skill-cat">
+              <h3 data-i18n="sk3Title">CI/CD &amp; observability</h3>
+              <p data-i18n="sk3Desc">Bitbucket Pipelines, GitHub, GitLab, Jenkins, CircleCI, TeamCity, Grafana</p>
+            </div>
+            <div class="skill-cat">
+              <h3 data-i18n="sk4Title">Process &amp; leadership</h3>
+              <p data-i18n="sk4Desc">Agile delivery, Jira, Zephyr, TestRail, mentoring, onboarding, cross-team collaboration</p>
+            </div>
+          </div>
+
+          <div class="certs-block">
+            <span class="eyebrow certs-label" data-i18n="certsLabel">CERTIFICATIONS</span>
+            <div class="cert-list">
+              <div class="cert-row">
+                <div>
+                  <h3 class="cert-name" data-i18n="cert1Name">Atlassian Agile Project Management</h3>
+                  <p class="cert-sub" data-i18n="cert1Sub">Professional Certificate</p>
+                </div>
+                <span class="cert-date" data-i18n="cert1Date">Mar 2026</span>
+              </div>
+              <div class="cert-row">
+                <div>
+                  <h3 class="cert-name" data-i18n="cert2Name">ISTQB Certified Tester</h3>
+                  <p class="cert-sub" data-i18n="cert2Sub">Foundation Level (CTFL)</p>
+                </div>
+                <span class="cert-date" data-i18n="cert2Date">Jan 2026</span>
+              </div>
+              <div class="cert-row">
+                <div>
+                  <h3 class="cert-name" data-i18n="cert3Name">LambdaTest AI Software Testing</h3>
+                  <p class="cert-sub" data-i18n="cert3Sub">Professional Certificate</p>
+                </div>
+                <span class="cert-date" data-i18n="cert3Date">Nov 2025</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · CONTACT -->
+    <section id="contact" class="section">
+      <div class="container section-grid">
+        <div class="section-head">
+          <span class="sec-num">07</span>
+          <h2 class="section-title" data-i18n="contactTitle">Contact</h2>
+        </div>
+
+        <div>
+          <span class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="contactStatus">Available · On site or remote in Copenhagen</span>
+          </span>
+          <p class="contact-text" data-i18n="contactDesc">Connect on LinkedIn or browse public testing examples on GitHub.</p>
+          <div class="contact-actions">
+            <a href="https://www.linkedin.com/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              <span data-i18n="contactLinkedIn">Connect</span>
+            </a>
+            <a href="https://github.com/" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+              <span data-i18n="contactGitHub">See my work</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <div class="footer-brand-row">
+          <a href="#top" class="footer-brand" aria-label="Isam Zarrok Home" data-i18n-aria="homeAria">
+            <svg class="footer-logo" width="28" height="25" aria-hidden="true">
+              <use href="#iz-monogram"></use>
+            </svg>
+          </a>
+          <p class="footer-copy" data-i18n="footerCopy">© 2026 Isam Zarrok</p>
+        </div>
+        <p class="footer-a11y-quote" data-i18n="footerA11y">Built and continuously verified against WCAG 2.2 AA web accessibility standards, because human interaction and inclusive software are core to how I work.</p>
+      </div>
+      <div class="footer-right">
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NATIVE <dialog> SPECIMEN VIEWER -->
+  <dialog id="specimenDialog" class="specimen-dialog" aria-labelledby="dialogTitle">
+    <div class="dialog-header">
+      <div>
+        <span class="eyebrow" id="dialogMeta"></span>
+        <h3 class="dialog-title" id="dialogTitle"></h3>
+      </div>
+      <button type="button" class="dialog-close" id="dialogClose" aria-label="Close specimen viewer" data-i18n-aria="dialogCloseAria">×</button>
+    </div>
+    <div class="dialog-body" id="dialogBody"></div>
+  </dialog>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      "use strict";
+
+      /* =====================================================================
+         1. BILINGUAL DICTIONARY (Zero-orphan EN / DA)
+         ===================================================================== */
+      var I18N = {
+        en: {
+          pageTitle: "Isam Zarrok | Senior QA & Test Automation Engineer",
+          skip: "Skip to content",
+          homeAria: "Isam Zarrok Home",
+          navAria: "Primary navigation",
+          langGroupAria: "Language switch",
+          themeAria: "Toggle dark mode",
+          cycleAria: "Interactive 6-step testing cycle",
+          dialogCloseAria: "Close specimen viewer",
+          navAbout: "About",
+          navApproach: "Approach",
+          navWork: "Work",
+          navExperience: "Experience",
+          navReferences: "References",
+          navSkills: "Skills",
+          navContact: "Contact",
+          heroLocation: "Copenhagen, DK",
+          heroTitle: "testing as art, science & craft.",
+          heroIntro: "Senior QA & Test Automation Engineer turning risk and behavior into clear evidence.",
+          heroCta: "Selected work →",
+          dialTitle: "testing",
+          dialSub: "art · science",
+          step0Label: "Frame",
+          step1Label: "Model",
+          step2Label: "Explore",
+          step3Label: "Experiment",
+          step4Label: "Check",
+          step5Label: "Report",
+          step0Cat: "01 · CONTEXT",
+          step0Title: "Frame",
+          step0Desc: "Clarify the mission, users, and immediate risks so testing follows context rather than rigid scripts.",
+          step1Cat: "02 · STRUCTURE",
+          step1Title: "Model",
+          step1Desc: "Map data flows, integrations, boundaries, and state transitions to surface blind spots before release.",
+          step2Cat: "03 · INVESTIGATION",
+          step2Title: "Explore",
+          step2Desc: "Time-boxed charters let human curiosity probe accessibility, edge cases, and unexpected user flows.",
+          step3Cat: "04 · PROBES",
+          step3Title: "Experiment",
+          step3Desc: "Rapid hypotheses test how the system bends under invalid inputs, latency, and fragile seams.",
+          step4Cat: "05 · AUTOMATION",
+          step4Title: "Check",
+          step4Desc: "Focused API and UI checks run in CI to catch regressions fast while humans explore deeper risks.",
+          step5Cat: "06 · EVIDENCE",
+          step5Title: "Report",
+          step5Desc: "Risk-framed findings and reproducible traces help leads decide what to fix and when to ship.",
+          cycleHint: "Click a step to lock · Hover to preview",
+          aboutTitle: "About",
+          aboutP1: "I am Isam Zarrok, a QA and test automation engineer with over twelve years of experience working primarily with agile web and SaaS teams.",
+          aboutP2: "Quality is a shared team responsibility. Tools perform checks while humans perform testing, and my role is to give stakeholders honest evidence about how the product behaves.",
+          aboutP3: "I combine active, human-led investigation with disciplined UI and API automation so pipelines catch regressions while judgment guides deeper exploration.",
+          aboutP4: "Joining early alongside developers, designers, and product owners keeps assumptions cheap to change. To me, testing is ongoing investigation rather than a sprint-end sign-off.",
+          approachTitle: "Approach",
+          approachSub: "Balancing craft and structure across external user risk and internal engineering confidence.",
+          philosophyQuote: "“Human interaction and accessible software are core to how I work. Testing for me is never just about scripts passing. It is about deeply investigating the product to help ensure real people can actually trust and use what we build.”",
+          pr1Title: "Context over checklists",
+          pr1Desc: "Every product carries different risks. I adapt the strategy to the team, architecture, and users rather than forcing a generic template.",
+          pr2Title: "Testing vs. checking",
+          pr2Desc: "Automated checks verify expected behavior quickly. Human testing is active learning that asks what could go wrong in the real world.",
+          pr3Title: "Session-based charters",
+          pr3Desc: "Light, time-boxed charters keep exploratory work focused, auditable, and easy to share without burying engineers in paperwork.",
+          pr4Title: "Evidence, not gatekeeping",
+          pr4Desc: "My job is to illuminate the true state of the product so product owners and leads can make informed release decisions.",
+          craftCat: "CRAFT",
+          craftTitle: "The art",
+          art1Lead: "Curiosity:",
+          art1Body: "questioning unspoken assumptions and spotting edge cases happy paths miss.",
+          art2Lead: "Experimentation:",
+          art2Body: "probing unexpected flows quickly to see how the system bends.",
+          art3Lead: "Judgment & framing:",
+          art3Body: "explaining defect impact clearly and deciding which AI-assisted checks merit trust.",
+          sciCat: "STRUCTURE",
+          sciTitle: "The science",
+          sci1Lead: "Risk models:",
+          sci1Body: "light structured risk models and clear test charters keep work repeatable and transparent.",
+          sci2Lead: "Coverage:",
+          sci2Body: "boundary analysis, API suites, and telemetry show what was exercised.",
+          sci3Lead: "Falsification:",
+          sci3Body: "exposing weaknesses early instead of merely confirming green runs.",
+          approachBridge: "Strong testing pairs context-driven human judgment with practical, repeatable evidence.",
+          extCat: "EXTERNAL · OUTSIDE-IN",
+          extTitle: "Customer journeys & business risk",
+          extDesc: "Critical flows, WCAG accessibility, and payment seams where failures directly erode customer trust.",
+          intCat: "INTERNAL · INSIDE-OUT",
+          intTitle: "Developer confidence & release speed",
+          intDesc: "Targeting fragile integrations and CI checks where engineers hesitate so teams ship without drag.",
+          workTitle: "Selected work",
+          workSub: "SaaS QA specimens from strategy and exploration to automated regression.",
+          spec1Title: "1-page Test Strategy",
+          spec1Meta: "Strategy · 2 min",
+          spec1Desc: "Risk prioritization, human exploration vs. automated checks, and release criteria for a SaaS launch.",
+          spec2Title: "Exploratory Session Charter",
+          spec2Meta: "Exploration · SBTM",
+          spec2Desc: "Time-boxed charter with mission, heuristics, risk areas, and structured notes.",
+          spec3Title: "Defect Investigation DEF 418",
+          spec3Meta: "Cypress · API",
+          spec3Desc: "Minimal reproduction, root cause analysis, and a concise cy.request regression check.",
+          inspectBtn: "Inspect →",
+          expTitle: "Experience",
+          expSub: "12+ years across web and SaaS engineering teams.",
+          expandAll: "Expand all",
+          collapseAll: "Collapse all",
+          seeMoreExp: "See more · 5 earlier roles",
+          showLessExp: "Show less · 5 earlier roles",
+          refTitle: "References",
+          refSub: "Feedback from former managers, CTOs, and colleagues.",
+          ref1Proof: "Built QA from zero",
+          ref1Quote: "Isam is an absolute pleasure to work with. He has a great sense of detail and built a QA unit from scratch that has turned into a very smooth operation. He is patient, persistent, and communicates well with technical colleagues.",
+          ref1Author: "Former manager",
+          ref2Proof: "Direction under pressure",
+          ref2Quote: "He has been an essential part of the team building up QA automation capabilities. He is a team player and really good at setting and maintaining direction even in the most stressful environment. He is a fast learner and a great educator of others.",
+          ref2Author: "Former manager, CTO",
+          ref3Proof: "Defect reduction",
+          ref3Quote: "He has introduced an agile testing framework that works really well. Quality of the software has greatly improved, and bugs and errors dramatically reduced. Isam is deeply involved in the product, from early exploration all the way to release.",
+          ref3Author: "Former colleague",
+          ref4Proof: "Structured & collaborative",
+          ref4Quote: "Isam has very high work ethics and is extremely structured, thorough, and methodical. He plans his work well, so he can do deeply focused sessions and still be collaborative without losing sight of overall goals.",
+          ref4Author: "Former colleague",
+          ref5Proof: "Scaling QA teams",
+          ref5Quote: "It is very easy to work with Isam. He has a great sense of humor, excellent communication skills, and he is always there when you need him. I would never hesitate to recommend him to anyone looking to scale up or run a QA function.",
+          ref5Author: "Former colleague",
+          seeMoreRefs: "See more · 2 more references",
+          showLessRefs: "Show less · 2 more references",
+          skillsTitle: "Skills & Certifications",
+          sk1Title: "Testing craft",
+          sk1Desc: "Test strategy and planning, exploratory testing, regression, API and accessibility (WCAG 2.2) testing, quality gates, root cause analysis",
+          sk2Title: "Automation & tooling",
+          sk2Desc: "Cypress, Playwright, TypeScript/JavaScript, Nightwatch.js, Cucumber, Postman, AI-assisted test generation",
+          sk3Title: "CI/CD & observability",
+          sk3Desc: "Bitbucket Pipelines, GitHub, GitLab, Jenkins, CircleCI, TeamCity, Grafana",
+          sk4Title: "Process & leadership",
+          sk4Desc: "Agile delivery, Jira, Zephyr, TestRail, mentoring, onboarding, cross-team collaboration",
+          certsLabel: "CERTIFICATIONS",
+          cert1Name: "Atlassian Agile Project Management",
+          cert1Sub: "Professional Certificate",
+          cert1Date: "Mar 2026",
+          cert2Name: "ISTQB Certified Tester",
+          cert2Sub: "Foundation Level (CTFL)",
+          cert2Date: "Jan 2026",
+          cert3Name: "LambdaTest AI Software Testing",
+          cert3Sub: "Professional Certificate",
+          cert3Date: "Nov 2025",
+          contactTitle: "Contact",
+          contactStatus: "Available · On site or remote in Copenhagen",
+          contactDesc: "Connect on LinkedIn or browse public testing examples on GitHub.",
+          contactLinkedIn: "Connect",
+          contactGitHub: "See my work",
+          footerCopy: "© 2026 Isam Zarrok",
+          footerA11y: "Built and continuously verified against WCAG 2.2 AA web accessibility standards, because human interaction and inclusive software are core to how I work."
+        },
+        da: {
+          pageTitle: "Isam Zarrok | Senior QA & Test Automation Engineer",
+          skip: "Spring til indhold",
+          homeAria: "Isam Zarrok forside",
+          navAria: "Primær navigation",
+          langGroupAria: "Sprogskift",
+          themeAria: "Skift mørkt tema",
+          cycleAria: "Interaktiv 6-trins testcyklus",
+          dialogCloseAria: "Luk eksempelvisning",
+          navAbout: "Om",
+          navApproach: "Tilgang",
+          navWork: "Arbejde",
+          navExperience: "Erfaring",
+          navReferences: "Referencer",
+          navSkills: "Kompetencer",
+          navContact: "Kontakt",
+          heroLocation: "København, DK",
+          heroTitle: "test som kunst, videnskab & håndværk.",
+          heroIntro: "Senior QA & Test Automation Engineer, der omsætter risiko og adfærd til klar evidens.",
+          heroCta: "Udvalgt arbejde →",
+          dialTitle: "test",
+          dialSub: "kunst · videnskab",
+          step0Label: "Ramme",
+          step1Label: "Model",
+          step2Label: "Udforsk",
+          step3Label: "Eksperimentér",
+          step4Label: "Tjek",
+          step5Label: "Rapportér",
+          step0Cat: "01 · KONTEKST",
+          step0Title: "Ramme",
+          step0Desc: "Afklar mission, brugere og aktuelle risici, så test følger kontekst frem for stive scripts.",
+          step1Cat: "02 · STRUKTUR",
+          step1Title: "Model",
+          step1Desc: "Kortlæg dataflows, integrationer, grænseværdier og tilstandsskift for at se blinde vinkler før release.",
+          step2Cat: "03 · UNDERSØGELSE",
+          step2Title: "Udforsk",
+          step2Desc: "Tidsbegrænsede charters lader menneskelig nysgerrighed undersøge tilgængelighed og edge cases.",
+          step3Cat: "04 · EKSPERIMENTER",
+          step3Title: "Eksperimentér",
+          step3Desc: "Hurtige hypoteser tester, hvordan systemet reagerer på fejldata, latens og skrøbelige snitflader.",
+          step4Cat: "05 · AUTOMATION",
+          step4Title: "Tjek",
+          step4Desc: "Målrettede API- og UI-tjek kører i CI for at fange regressioner hurtigt, mens mennesker udforsker dybere.",
+          step5Cat: "06 · EVIDENS",
+          step5Title: "Rapportér",
+          step5Desc: "Risikovurderede fund og reproducerbare spor hjælper ledelsen med at prioritere rettelser og release.",
+          cycleHint: "Klik for at låse et trin · Hold musen over for forhåndsvisning",
+          aboutTitle: "Om",
+          aboutP1: "Jeg er Isam Zarrok, QA- og testautomationsingeniør med over tolv års erfaring i agile web- og SaaS-teams.",
+          aboutP2: "Kvalitet er et fælles ansvar. Værktøjer udfører tjek, mens mennesker udfører test, og min rolle er at give ærlig evidens om produktets tilstand.",
+          aboutP3: "Jeg kombinerer aktiv, menneskelig undersøgelse med disciplineret UI- og API-automation, så pipelines fanger regressioner, mens dømmekraft styrer dybden.",
+          aboutP4: "At træde tidligt ind sammen med udviklere, designere og product owners holder antagelser billige at ændre. For mig er test løbende undersøgelse frem for en tjekliste.",
+          approachTitle: "Tilgang",
+          approachSub: "Balance mellem håndværk og struktur på tværs af ekstern brugerrisiko og intern udviklertillid.",
+          philosophyQuote: "“Menneskelig interaktion og tilgængelig software er kernen i den måde, jeg arbejder på. Test handler for mig aldrig kun om, at scripts består. Det handler om at undersøge produktet i dybden, så rigtige mennesker kan stole på og bruge det, vi bygger.”",
+          pr1Title: "Kontekst over tjeklister",
+          pr1Desc: "Hvert produkt har forskellige risici. Jeg tilpasser strategien til teamet, arkitekturen og brugerne frem for at presse en generisk skabelon ned over arbejdet.",
+          pr2Title: "Test vs. tjek",
+          pr2Desc: "Automatiserede tjek verificerer forventet adfærd hurtigt. Menneskelig test er aktiv læring, der spørger, hvad der kan gå galt i virkeligheden.",
+          pr3Title: "Sessionsbaserede charters",
+          pr3Desc: "Lette, tidsbegrænsede charters holder eksplorativt arbejde fokuseret, sporbart og let at dele uden tung dokumentation.",
+          pr4Title: "Evidens, ikke gatekeeping",
+          pr4Desc: "Mit job er at belyse produktets reelle tilstand, så product owners og ledere kan træffe informerede release-beslutninger.",
+          craftCat: "HÅNDVÆRK",
+          craftTitle: "Kunsten",
+          art1Lead: "Nysgerrighed:",
+          art1Body: "at udfordre uudtalte antagelser og spotte edge cases, som happy paths overser.",
+          art2Lead: "Eksperimenter:",
+          art2Body: "at afprøve uventede flows hurtigt for at se, hvordan systemet reagerer.",
+          art3Lead: "Dømmekraft & formidling:",
+          art3Body: "at forklare fejls konsekvens klart og vurdere, hvilke AI-tjek der fortjener tillid.",
+          sciCat: "STRUKTUR",
+          sciTitle: "Videnskaben",
+          sci1Lead: "Risikomodeller:",
+          sci1Body: "lette, strukturerede risikomodeller og tydelige test-charters holder arbejdet repeterbart og gennemsigtigt.",
+          sci2Lead: "Dækning:",
+          sci2Body: "grænseværdianalyse, API-suiter og telemetri viser, hvad der er afprøvet.",
+          sci3Lead: "Falsifikation:",
+          sci3Body: "at afdække svagheder tidligt frem for blot at bekræfte grønne kørsler.",
+          approachBridge: "Stærk test kombinerer kontekstdreven menneskelig dømmekraft med praktisk, gentagelig evidens.",
+          extCat: "EKSTERN · UDEFRA OG IND",
+          extTitle: "Kunderejser & forretningsrisiko",
+          extDesc: "Kritiske flows, WCAG-tilgængelighed og betalings-snitflader, hvor fejl direkte svækker kundetilliden.",
+          intCat: "INTERN · INDEFRA OG UD",
+          intTitle: "Udviklertillid & release-hastighed",
+          intDesc: "Målrettede CI-tjek ved skrøbelige integrationer, så teams kan levere uden unødig friktion.",
+          workTitle: "Udvalgt arbejde",
+          workSub: "SaaS QA-eksempler fra strategi og udforskning til automatiseret regression.",
+          spec1Title: "1-siders Teststrategi",
+          spec1Meta: "Strategi · 2 min",
+          spec1Desc: "Risikoprioritering, menneskelig udforskning vs. automatiserede tjek og release-kriterier.",
+          spec2Title: "Eksplorativt Session Charter",
+          spec2Meta: "Udforskning · SBTM",
+          spec2Desc: "Tidsbegrænset charter med mission, heuristikker, risikoområder og noter.",
+          spec3Title: "Fejlundersøgelse DEF 418",
+          spec3Meta: "Cypress · API",
+          spec3Desc: "Minimal reproduktion, rodårsagsanalyse og et præcist cy.request regressionstjek.",
+          inspectBtn: "Inspicér →",
+          expTitle: "Erfaring",
+          expSub: "12+ år på tværs af web- og SaaS-udviklingsteams.",
+          expandAll: "Fold alle ud",
+          collapseAll: "Luk alle",
+          seeMoreExp: "Se mere · 5 tidligere roller",
+          showLessExp: "Vis færre · 5 tidligere roller",
+          refTitle: "Referencer",
+          refSub: "Feedback fra tidligere ledere, CTO'er og kolleger.",
+          ref1Proof: "Opbygget QA fra bunden",
+          ref1Quote: "Isam er en absolut fornøjelse at arbejde sammen med. Han har stor sans for detaljer og byggede en QA-enhed op fra bunden, som i dag kører utrolig smidigt. Han er tålmodig, vedholdende og kommunikerer godt med tekniske kolleger.",
+          ref1Author: "Tidligere leder",
+          ref2Proof: "Retning under pres",
+          ref2Quote: "Han har været en afgørende del af teamet i opbygningen af QA-automation. Han er en holdspiller og rigtig god til at sætte og fastholde retningen selv i pressede situationer. Han lærer hurtigt og er en dygtig underviser for andre.",
+          ref2Author: "Tidligere leder, CTO",
+          ref3Proof: "Færre fejl",
+          ref3Quote: "Han har introduceret et agilt test-framework, der fungerer rigtig godt. Softwarekvaliteten er forbedret markant, og fejl er reduceret dramatisk. Isam er dybt involveret i produktet fra tidlig udforskning hele vejen til release.",
+          ref3Author: "Tidligere kollega",
+          ref4Proof: "Struktureret & samarbejdende",
+          ref4Quote: "Isam har en meget høj arbejdsmoral og er ekstremt struktureret, grundig og metodisk. Han planlægger sit arbejde godt, så han både kan fordybe sig i fokuserede sessioner og samarbejde uden at miste overblikket.",
+          ref4Author: "Tidligere kollega",
+          ref5Proof: "Skalering af QA",
+          ref5Quote: "Det er meget nemt at arbejde sammen med Isam. Han har god humor, stærke kommunikationsevner, og han er der altid, når man har brug for ham. Jeg vil til enhver tid anbefale ham til at skalere eller lede en QA-funktion.",
+          ref5Author: "Tidligere kollega",
+          seeMoreRefs: "Se mere · 2 flere referencer",
+          showLessRefs: "Vis færre · 2 flere referencer",
+          skillsTitle: "Kompetencer & Certificeringer",
+          sk1Title: "Testhåndværk",
+          sk1Desc: "Teststrategi og -planlægning, eksplorativ test, regression, API- og tilgængelighedstest (WCAG 2.2), quality gates, rodårsagsanalyse",
+          sk2Title: "Automation & værktøjer",
+          sk2Desc: "Cypress, Playwright, TypeScript/JavaScript, Nightwatch.js, Cucumber, Postman, AI-assisteret testgenerering",
+          sk3Title: "CI/CD & observabilitet",
+          sk3Desc: "Bitbucket Pipelines, GitHub, GitLab, Jenkins, CircleCI, TeamCity, Grafana",
+          sk4Title: "Proces & ledelse",
+          sk4Desc: "Agil leverance, Jira, Zephyr, TestRail, mentoring, onboarding, tværfagligt samarbejde",
+          certsLabel: "CERTIFICERINGER",
+          cert1Name: "Atlassian Agile Project Management",
+          cert1Sub: "Professional Certificate",
+          cert1Date: "Mar 2026",
+          cert2Name: "ISTQB Certified Tester",
+          cert2Sub: "Foundation Level (CTFL)",
+          cert2Date: "Jan 2026",
+          cert3Name: "LambdaTest AI Software Testing",
+          cert3Sub: "Professional Certificate",
+          cert3Date: "Nov 2025",
+          contactTitle: "Kontakt",
+          contactStatus: "Tilgængelig · On-site eller remote i København",
+          contactDesc: "Forbind på LinkedIn eller se offentlige testeksempler på GitHub.",
+          contactLinkedIn: "Forbind",
+          contactGitHub: "Se mit arbejde",
+          footerCopy: "© 2026 Isam Zarrok",
+          footerA11y: "Bygget og løbende verificeret mod WCAG 2.2 AA-standarder for webtilgængelighed, fordi menneskelig interaktion og inkluderende software er kernen i mit arbejde."
+        }
+      };
+
+      /* =====================================================================
+         2. EXPERIENCE DATA (4 recent + 5 earlier roles)
+         ===================================================================== */
+      var RECENT_ROLES = [
+        {
+          role: "Senior QA & Test Automation Engineer",
+          company: "OnlineFundraising",
+          dateEn: "Oct 2026 to present · Copenhagen",
+          dateDa: "Okt 2026 til nu · København",
+          descEn: "Automating API and payment flow checks, including payment gateway APIs. Checks run with Cypress cy.request on every push and on a schedule through Bitbucket Pipelines. Managing test cases in Zephyr Essentials, tracking work in Jira, and monitoring service health in Grafana.",
+          descDa: "Automatiserer API- og betalingsflow-tjek, inklusiv payment gateway API'er. Tjek kører med Cypress cy.request ved hvert push og på skema via Bitbucket Pipelines. Håndterer testcases i Zephyr Essentials, opgaver i Jira og overvåger drift i Grafana.",
+          tags: ["Cypress", "Postman", "Bitbucket Pipelines", "Zephyr Essentials", "Jira", "Grafana"]
+        },
+        {
+          role: "Technical Test Consultant",
+          company: "Q Nation",
+          dateEn: "Nov 2025 to Jun 2026 · Copenhagen",
+          dateDa: "Nov 2025 til jun 2026 · København",
+          descEn: "Consulting on AI-assisted test generation and test automation.",
+          descDa: "Rådgivning om AI-assisteret testgenerering og testautomation.",
+          tags: ["AI test generation", "Test automation"]
+        },
+        {
+          role: "Senior QA Engineer",
+          company: "GAN Integrity",
+          dateEn: "Oct 2024 to Oct 2025 · Copenhagen",
+          dateDa: "Okt 2024 til okt 2025 · København",
+          descEn: "Led test planning, execution, and daily QA operations for a global compliance and risk SaaS platform. Owned quality gates before each release, ran bi-weekly QA status meetings with engineering, drove agile improvements, and used GitHub Copilot to support automation. Reported to the Director of Engineering.",
+          descDa: "Ledte testplanlægning, eksekvering og daglig QA-drift for en global compliance- og risiko-SaaS-platform. Ejede quality gates før hvert release, holdt statusmøder hver anden uge med engineering, drev agile forbedringer og brugte GitHub Copilot til automation. Rapporterede til Director of Engineering.",
+          tags: ["Cypress", "Jira", "GitLab", "Postman", "TestRail", "GitHub Copilot"]
+        },
+        {
+          role: "Senior QA Test Engineer",
+          company: "Monsido, powered by Acquia",
+          dateEn: "Oct 2022 to Sep 2024 · Denmark",
+          dateDa: "Okt 2022 til sep 2024 · Danmark",
+          descEn: "Helped set quality and testing standards in a rapidly evolving team and defined QA strategy for a web governance and accessibility platform. Maintained manual and automated suites, raised automation coverage, introduced Cypress axe-core for WCAG checks, and trained new QA colleagues. Reported to the CTO.",
+          descDa: "Satte kvalitets- og teststandarder i et hurtigt voksende team og definerede QA-strategien for en web governance- og tilgængelighedsplatform. Vedligeholdt manuelle og automatiserede suiter, løftede automationsdækningen, introducerede Cypress axe-core til WCAG-tjek og oplærte nye QA-kolleger. Rapporterede til CTO.",
+          tags: ["Cypress", "Jira", "GitHub", "Postman", "Jenkins", "GitHub Copilot"]
+        }
+      ];
+
+      var EARLIER_ROLES = [
+        {
+          role: "QA Automation Engineer",
+          company: "Planday",
+          dateEn: "Sep 2021 to Sep 2022 · Copenhagen",
+          dateDa: "Sep 2021 til sep 2022 · København",
+          descEn: "Balanced exploratory testing with UI and API automation for workforce management software. Designed regression and integration suites, led bug bash sessions, drove root cause analysis for timely fixes, and took part in sprints and retrospectives.",
+          descDa: "Balancerede eksplorativ test med UI- og API-automation for workforce management-software. Designede regressions- og integrationssuiter, ledte bug bash-sessioner, drev rodårsagsanalyse og deltog i sprints og retrospektiver.",
+          tags: ["Nightwatch.js", "Jira", "Postman", "TeamCity"]
+        },
+        {
+          role: "QA Test Lead",
+          company: "Mono Solutions",
+          dateEn: "Jan 2020 to Aug 2021 · Copenhagen",
+          dateDa: "Jan 2020 til aug 2021 · København",
+          descEn: "Led QA for core SaaS website builder products covering test planning, coverage, and automation strategy. Established regression and smoke checks, mentored teammates, and embedded quality into daily delivery. Reported to the CTO.",
+          descDa: "Ledte QA for centrale SaaS website builder-produkter med ansvar for testplanlægning, dækning og automationsstrategi. Etablerede regressions- og smoke-tjek, var mentor for kolleger og indlejrede kvalitet i den daglige leverance. Rapporterede til CTO.",
+          tags: ["Playwright", "Cucumber", "CircleCI", "Jira", "GitHub"]
+        },
+        {
+          role: "QA Engineer",
+          company: "Mono Solutions",
+          dateEn: "Jan 2019 to Dec 2019 · Copenhagen",
+          dateDa: "Jan 2019 til dec 2019 · København",
+          descEn: "Established the QA department and core processes. Wrote test plans and documentation, worked with two teams in Copenhagen and one in Portugal, and converted critical defects from exploratory testing into automated checks.",
+          descDa: "Etablerede QA-afdelingen og dens kerneprocesser. Skrev testplaner og dokumentation, samarbejdede med to teams i København og ét i Portugal og omdannede kritiske fejl fra eksplorativ test til automatiserede tjek.",
+          tags: ["Cypress", "Playwright", "Jira", "GitHub"]
+        },
+        {
+          role: "Senior Technical Support Engineer",
+          company: "Mono Solutions",
+          dateEn: "Oct 2015 to Dec 2018 · Copenhagen",
+          dateDa: "Okt 2015 til dec 2018 · København",
+          descEn: "Helped grow the technical support unit by building support tools and testing new features and bug fixes before release. Presented monthly metrics to the COO and product owners and trained colleagues, including the US support team.",
+          descDa: "Var med til at udbygge den tekniske supportenhed ved at bygge supportværktøjer og teste nye funktioner og fejlrettelser før release. Præsenterede månedlige målinger for COO og product owners og oplærte kolleger, inklusiv det amerikanske supportteam.",
+          tags: ["Jira", "Postman", "Confluence", "SQL"]
+        },
+        {
+          role: "Support Engineer",
+          company: "one.com",
+          dateEn: "Jan 2014 to Oct 2015 · Copenhagen",
+          dateDa: "Jan 2014 til okt 2015 · København",
+          descEn: "Technical support for Danish customers at a European web hosting company offering domains, hosting, email, and website builders.",
+          descDa: "Teknisk support til danske kunder hos en europæisk webhosting-virksomhed med domæner, hosting, e-mail og website builders.",
+          tags: []
+        }
+      ];
+
+      /* =====================================================================
+         3. SPECIMEN VIEWER DATA (Full EN / DA)
+         ===================================================================== */
+      var SPECIMENS = [
+        {
+          metaEn: "01 · Strategy · 2 min",
+          metaDa: "01 · Strategi · 2 min",
+          titleEn: "1-page Test Strategy",
+          titleDa: "1-siders Teststrategi",
+          sections: [
+            {
+              hEn: "Mission & Scope", hDa: "Mission & Omfang",
+              pEn: "Deliver confidence for the billing API v2 release without slowing continuous deployment. Focus on payment authorization, idempotency, webhook retries, and WCAG 2.2 AA checkout accessibility.",
+              pDa: "Skab tryghed ved release af billing API v2 uden at bremse continuous deployment. Fokus på betalingsautorisation, idempotens, webhook-retries og WCAG 2.2 AA tilgængelighed i checkout."
+            },
+            {
+              hEn: "Human Testing vs. Automated Checking", hDa: "Menneskelig test vs. automatiseret tjek",
+              pEn: "Automated cy.request checks verify schema contracts, HTTP status codes, and happy-path state transitions on every push. Human exploratory sessions investigate partial refunds, expired tokens, screen reader announcements, and degraded gateway responses.",
+              pDa: "Automatiserede cy.request-tjek verificerer skemaer, HTTP-statuskoder og happy-path tilstandsskift ved hvert push. Menneskelige eksplorative sessioner undersøger delvise refunderinger, udløbne tokens, skærmlæsere og ustabile gateway-svar."
+            }
+          ],
+          code: null
+        },
+        {
+          metaEn: "02 · Exploration · SBTM",
+          metaDa: "02 · Udforskning · SBTM",
+          titleEn: "Exploratory Session Charter",
+          titleDa: "Eksplorativt Session Charter",
+          sections: [
+            {
+              hEn: "Charter", hDa: "Charter",
+              pEn: "Explore the recurring donation checkout using keyboard-only navigation and throttled network profiles to discover error-recovery and focus-trap risks. Time box: 45 minutes.",
+              pDa: "Udforsk checkout for faste donationer med ren tastaturnavigation og begrænset netværk for at afdække risici i fejlhåndtering og focus-traps. Tidsramme: 45 minutter."
+            },
+            {
+              hEn: "Observed Findings", hDa: "Observationer",
+              pEn: "Focus dropped to <body> when invalid card number banner mounted dynamically. Logged accessibility defect with exact reproduction steps and recommended role='alert'.",
+              pDa: "Fokus faldt tilbage til <body>, når fejlbanneret for ugyldigt kortnummer blev vist. Oprettede tilgængelighedsfejl med præcise reproduktionstrin og forslag om role='alert'."
+            }
+          ],
+          code: null
+        },
+        {
+          metaEn: "03 · Cypress · API",
+          metaDa: "03 · Cypress · API",
+          titleEn: "Defect Investigation DEF 418",
+          titleDa: "Fejlundersøgelse DEF 418",
+          sections: [
+            {
+              hEn: "Summary", hDa: "Opsummering",
+              pEn: "POST /v1/subscriptions allowed duplicate charges when two identical requests arrived within 120ms without an idempotency lock check.",
+              pDa: "POST /v1/subscriptions tillod dobbelte trækninger, når to identiske kald ankom inden for 120ms uden idempotens-lås."
+            }
+          ],
+          code: "it('prevents duplicate charge on same Idempotency-Key', () => {\n  const key = 'idem-def-418-' + Date.now();\n  const payload = { amount: 25000, currency: 'DKK', planId: 'monthly' };\n\n  cy.request({\n    method: 'POST',\n    url: '/api/v1/subscriptions',\n    headers: { 'Idempotency-Key': key },\n    body: payload\n  }).then((first) => {\n    expect(first.status).to.eq(201);\n    cy.request({\n      method: 'POST',\n      url: '/api/v1/subscriptions',\n      headers: { 'Idempotency-Key': key },\n      body: payload,\n      failOnStatusCode: false\n    }).then((second) => {\n      expect([200, 409]).to.include(second.status);\n    });\n  });\n});"
+        }
+      ];
+
+      /* =====================================================================
+         4. DOM REFERENCES & STATE
+         ===================================================================== */
+      var currentLang = document.documentElement.lang === "da" ? "da" : "en";
+      var lockedStep = 0;
+      var recentOpen = RECENT_ROLES.map(function (_, i) { return i === 0; });
+      var earlierOpen = EARLIER_ROLES.map(function () { return false; });
+      var showEarlierExp = false;
+      var showMoreRefs = false;
+      var activeSpecimenIndex = null;
+      var lastDialogTrigger = null;
+
+      var themeBtn = document.getElementById("themeToggle");
+      var cycleNodes = document.querySelectorAll(".cycle-node");
+      var cyclePanels = document.querySelectorAll(".cycle-panel");
+      var dialCount = document.getElementById("dialCount");
+
+      var recentExpList = document.getElementById("recentExpList");
+      var earlierExpList = document.getElementById("earlierExpList");
+      var earlierExpWrap = document.getElementById("earlierExpWrap");
+      var toggleEarlierBtn = document.getElementById("toggleEarlierExp");
+      var toggleAllBtn = document.getElementById("toggleAllExp");
+
+      var moreRefsWrap = document.getElementById("moreRefsWrap");
+      var toggleMoreRefs = document.getElementById("toggleMoreRefs");
+
+      var dialog = document.getElementById("specimenDialog");
+      var dialogMeta = document.getElementById("dialogMeta");
+      var dialogTitle = document.getElementById("dialogTitle");
+      var dialogBody = document.getElementById("dialogBody");
+      var dialogClose = document.getElementById("dialogClose");
+
+      /* =====================================================================
+         5. FAVICON, THEME & LANGUAGE HELPERS
+         ===================================================================== */
+      function syncFavicon() {
+        var favicon = document.getElementById("dynamicFavicon");
+        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (favicon) {
+          var color = isDark ? "%2395B09F" : "%2324332A";
+          favicon.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='10' width='16' height='16' fill='" + color + "'/%3E%3Cpolygon points='6,46 22,30 22,68 68,26 32,26 48,10 92,10 92,26 24,90 6,90' fill='" + color + "'/%3E%3Cpolygon points='44,90 60,74 92,74 92,90' fill='" + color + "'/%3E%3C/svg%3E";
+        }
+      }
+
+      function syncThemeButton() {
+        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (themeBtn) themeBtn.setAttribute("aria-pressed", String(isDark));
+        syncFavicon();
+      }
+
+      function applyLanguage(lang) {
+        currentLang = (lang === "da") ? "da" : "en";
+        document.documentElement.lang = currentLang;
+        try { localStorage.setItem("iz_lang", currentLang); } catch (e) {}
+
+        document.querySelectorAll(".lang-btn").forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.lang === currentLang));
+        });
+
+        var dict = I18N[currentLang];
+        document.title = dict.pageTitle;
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var key = el.dataset.i18n;
+          if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+          var key = el.dataset.i18nAria;
+          if (dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
+        });
+
+        renderExperienceLists();
+        updateExpButtons();
+        updateRefsButton();
+
+        if (dialog && dialog.open && activeSpecimenIndex !== null) {
+          renderDialogContent(activeSpecimenIndex);
+        }
+      }
+
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+          var next = isDark ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          try { localStorage.setItem("iz_theme", next); } catch (e) {}
+          syncThemeButton();
+        });
+      }
+
+      document.querySelectorAll(".lang-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyLanguage(btn.dataset.lang);
+        });
+      });
+
+      /* =====================================================================
+         6. INTERACTIVE 6-STEP SVG TESTING CYCLE
+         ===================================================================== */
+      function showStep(index, lock) {
+        if (lock) lockedStep = index;
+        if (dialCount) dialCount.textContent = String(index + 1).padStart(2, "0") + " / 06";
+
+        cycleNodes.forEach(function (node, i) {
+          node.classList.toggle("is-active", i === index);
+          if (lock) node.setAttribute("aria-pressed", String(i === lockedStep));
+        });
+        cyclePanels.forEach(function (panel, i) {
+          panel.classList.toggle("is-visible", i === index);
+        });
+      }
+
+      cycleNodes.forEach(function (node) {
+        var idx = Number(node.dataset.step);
+        node.addEventListener("mouseenter", function () { showStep(idx, false); });
+        node.addEventListener("mouseleave", function () { showStep(lockedStep, false); });
+        node.addEventListener("click", function () { showStep(idx, true); });
+        node.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            showStep(idx, true);
+          } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+            e.preventDefault();
+            var next = (idx + 1) % 6;
+            showStep(next, true);
+            cycleNodes[next].focus();
+          } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+            e.preventDefault();
+            var prev = (idx + 5) % 6;
+            showStep(prev, true);
+            cycleNodes[prev].focus();
+          }
+        });
+      });
+
+      /* =====================================================================
+         7. EXPERIENCE ACCORDIONS + SEE MORE / SHOW LESS
+         ===================================================================== */
+      function buildExpRow(item, isOpen, onToggle, idPrefix, idx) {
+        var wrapper = document.createElement("div");
+        wrapper.className = "exp-item";
+
+        var trigger = document.createElement("button");
+        trigger.type = "button";
+        trigger.className = "exp-trigger";
+        trigger.setAttribute("aria-expanded", String(isOpen));
+        trigger.setAttribute("aria-controls", idPrefix + idx);
+
+        var left = document.createElement("span");
+        var roleEl = document.createElement("span");
+        roleEl.className = "exp-role";
+        roleEl.textContent = item.role;
+        var compEl = document.createElement("span");
+        compEl.className = "exp-company";
+        compEl.textContent = " · " + item.company;
+        left.appendChild(roleEl);
+        left.appendChild(compEl);
+
+        var meta = document.createElement("span");
+        meta.className = "exp-meta";
+        var dateEl = document.createElement("span");
+        dateEl.textContent = currentLang === "en" ? item.dateEn : item.dateDa;
+        var iconEl = document.createElement("span");
+        iconEl.className = "exp-icon";
+        iconEl.setAttribute("aria-hidden", "true");
+        iconEl.textContent = "+";
+        meta.appendChild(dateEl);
+        meta.appendChild(iconEl);
+
+        trigger.appendChild(left);
+        trigger.appendChild(meta);
+
+        var panel = document.createElement("div");
+        panel.className = "exp-panel";
+        panel.id = idPrefix + idx;
+        panel.hidden = !isOpen;
+
+        var inner = document.createElement("div");
+        inner.className = "exp-panel-inner";
+
+        var desc = document.createElement("p");
+        desc.className = "exp-desc";
+        desc.textContent = currentLang === "en" ? item.descEn : item.descDa;
+        inner.appendChild(desc);
+
+        if (item.tags.length > 0) {
+          var tagRow = document.createElement("div");
+          tagRow.className = "tag-row";
+          item.tags.forEach(function (t) {
+            var badge = document.createElement("span");
+            badge.className = "tag";
+            badge.textContent = t;
+            tagRow.appendChild(badge);
+          });
+          inner.appendChild(tagRow);
+        }
+
+        panel.appendChild(inner);
+
+        trigger.addEventListener("click", function () {
+          var nextState = onToggle();
+          trigger.setAttribute("aria-expanded", String(nextState));
+          panel.hidden = !nextState;
+          updateExpButtons();
+        });
+
+        wrapper.appendChild(trigger);
+        wrapper.appendChild(panel);
+        return wrapper;
+      }
+
+      function renderExperienceLists() {
+        if (recentExpList) {
+          recentExpList.textContent = "";
+          RECENT_ROLES.forEach(function (item, idx) {
+            recentExpList.appendChild(
+              buildExpRow(item, recentOpen[idx], function () {
+                recentOpen[idx] = !recentOpen[idx];
+                return recentOpen[idx];
+              }, "recent-exp-", idx)
+            );
+          });
+        }
+
+        if (earlierExpList) {
+          earlierExpList.textContent = "";
+          EARLIER_ROLES.forEach(function (item, idx) {
+            earlierExpList.appendChild(
+              buildExpRow(item, earlierOpen[idx], function () {
+                earlierOpen[idx] = !earlierOpen[idx];
+                return earlierOpen[idx];
+              }, "earlier-exp-", idx)
+            );
+          });
+        }
+      }
+
+      function updateExpButtons() {
+        var allOpen = recentOpen.every(Boolean) && showEarlierExp && earlierOpen.every(Boolean);
+        if (toggleAllBtn) {
+          toggleAllBtn.setAttribute("aria-expanded", String(allOpen));
+          toggleAllBtn.textContent = allOpen ? I18N[currentLang].collapseAll : I18N[currentLang].expandAll;
+        }
+        if (toggleEarlierBtn) {
+          toggleEarlierBtn.setAttribute("aria-expanded", String(showEarlierExp));
+          toggleEarlierBtn.textContent = showEarlierExp ? I18N[currentLang].showLessExp : I18N[currentLang].seeMoreExp;
+        }
+        if (earlierExpWrap) {
+          earlierExpWrap.hidden = !showEarlierExp;
+        }
+      }
+
+      if (toggleEarlierBtn) {
+        toggleEarlierBtn.addEventListener("click", function () {
+          showEarlierExp = !showEarlierExp;
+          updateExpButtons();
+        });
+      }
+
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener("click", function () {
+          var shouldOpen = !(recentOpen.every(Boolean) && showEarlierExp && earlierOpen.every(Boolean));
+          recentOpen = recentOpen.map(function () { return shouldOpen; });
+          earlierOpen = earlierOpen.map(function () { return shouldOpen; });
+          showEarlierExp = shouldOpen;
+          renderExperienceLists();
+          updateExpButtons();
+        });
+      }
+
+      /* =====================================================================
+         8. REFERENCES SEE MORE / SHOW LESS
+         ===================================================================== */
+      function updateRefsButton() {
+        if (toggleMoreRefs) {
+          toggleMoreRefs.setAttribute("aria-expanded", String(showMoreRefs));
+          toggleMoreRefs.textContent = showMoreRefs ? I18N[currentLang].showLessRefs : I18N[currentLang].seeMoreRefs;
+        }
+        if (moreRefsWrap) {
+          moreRefsWrap.hidden = !showMoreRefs;
+        }
+      }
+
+      if (toggleMoreRefs) {
+        toggleMoreRefs.addEventListener("click", function () {
+          showMoreRefs = !showMoreRefs;
+          updateRefsButton();
+        });
+      }
+
+      /* =====================================================================
+         9. NATIVE <dialog> SPECIMEN VIEWER + FOCUS RESTORATION
+         ===================================================================== */
+      function renderDialogContent(index) {
+        var spec = SPECIMENS[index];
+        if (!spec || !dialogMeta || !dialogTitle || !dialogBody) return;
+
+        dialogMeta.textContent = currentLang === "en" ? spec.metaEn : spec.metaDa;
+        dialogTitle.textContent = currentLang === "en" ? spec.titleEn : spec.titleDa;
+        dialogBody.textContent = "";
+
+        spec.sections.forEach(function (sec) {
+          var h4 = document.createElement("h4");
+          h4.textContent = currentLang === "en" ? sec.hEn : sec.hDa;
+          var p = document.createElement("p");
+          p.textContent = currentLang === "en" ? sec.pEn : sec.pDa;
+          dialogBody.appendChild(h4);
+          dialogBody.appendChild(p);
+        });
+
+        if (spec.code) {
+          var pre = document.createElement("pre");
+          pre.className = "dialog-code";
+          var codeEl = document.createElement("code");
+          codeEl.textContent = spec.code;
+          pre.appendChild(codeEl);
+          dialogBody.appendChild(pre);
+        }
+      }
+
+      function openSpecimen(index, triggerEl) {
+        if (!SPECIMENS[index] || !dialog) return;
+        activeSpecimenIndex = index;
+        lastDialogTrigger = triggerEl || null;
+        renderDialogContent(index);
+        if (typeof dialog.showModal === "function") {
+          dialog.showModal();
+        } else {
+          dialog.setAttribute("open", "");
+        }
+      }
+
+      function closeSpecimen() {
+        if (!dialog) return;
+        if (typeof dialog.close === "function" && dialog.open) {
+          dialog.close();
+        } else {
+          dialog.removeAttribute("open");
+        }
+      }
+
+      document.querySelectorAll("[data-open-specimen]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openSpecimen(Number(btn.dataset.openSpecimen), btn);
+        });
+      });
+
+      if (dialogClose) {
+        dialogClose.addEventListener("click", closeSpecimen);
+      }
+
+      if (dialog) {
+        dialog.addEventListener("click", function (e) {
+          if (e.target === dialog) closeSpecimen();
+        });
+        dialog.addEventListener("close", function () {
+          activeSpecimenIndex = null;
+          if (lastDialogTrigger && typeof lastDialogTrigger.focus === "function") {
+            lastDialogTrigger.focus();
+          }
+          lastDialogTrigger = null;
+        });
+      }
+
+      /* =====================================================================
+         10. ACTIVE NAV INDICATOR (IntersectionObserver)
+         ===================================================================== */
+      var navLinks = document.querySelectorAll(".nav-link");
+      var observedSections = document.querySelectorAll("main section[id]");
+
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                var id = entry.target.getAttribute("id");
+                navLinks.forEach(function (link) {
+                  var isActive = link.getAttribute("href") === "#" + id;
+                  if (isActive) link.setAttribute("aria-current", "true");
+                  else link.removeAttribute("aria-current");
+                });
+              }
+            });
+          },
+          { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+        );
+        observedSections.forEach(function (sec) { observer.observe(sec); });
+      }
+
+      // Initial render
+      syncThemeButton();
+      applyLanguage(currentLang);
+    });
+  </script>
+</body>
+</html>
