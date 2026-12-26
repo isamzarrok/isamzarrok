@@ -1,0 +1,13 @@
+{
+  "name": "isamzarrok",
+  "version": "2.0.0",
+  "description": "Isam Zarrok - Senior QA & Test Automation Engineer portfolio",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}
