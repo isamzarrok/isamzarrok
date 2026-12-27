@@ -22,3 +22,7 @@ yarn-error.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Compiled TypeScript output
+js/app.js
+js/app.js.map

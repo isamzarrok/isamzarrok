@@ -483,7 +483,7 @@
       var lastDialogTrigger: HTMLElement | null = null;
 
       var themeBtn = document.getElementById("themeToggle");
-      var cycleNodes = document.querySelectorAll(".cycle-node");
+      var cycleNodes = document.querySelectorAll<HTMLElement>(".cycle-node");
       var cyclePanels = document.querySelectorAll(".cycle-panel");
       var dialCount = document.getElementById("dialCount");
 
@@ -582,8 +582,8 @@
           panel.classList.toggle("is-visible", i === index);
         });
       }
-
-      cycleNodes.forEach(function (node) {
+      cycleNodes.forEach(function (el) {
+        var node = el as HTMLElement;
         var idx = Number(node.dataset.step);
         node.addEventListener("mouseenter", function () { showStep(idx, false); });
         node.addEventListener("mouseleave", function () { showStep(lockedStep, false); });
@@ -596,15 +596,16 @@
             e.preventDefault();
             var next = (idx + 1) % 6;
             showStep(next, true);
-            cycleNodes[next]?.focus();
+            (cycleNodes[next] as HTMLElement | undefined)?.focus();
           } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
             e.preventDefault();
             var prev = (idx + 5) % 6;
             showStep(prev, true);
-            cycleNodes[prev]?.focus();
+            (cycleNodes[prev] as HTMLElement | undefined)?.focus();
           }
         });
       });
+
 
       /* =====================================================================
          7. EXPERIENCE ACCORDIONS + SEE MORE / SHOW LESS
