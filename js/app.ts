@@ -473,14 +473,14 @@
       /* =====================================================================
          4. DOM REFERENCES & STATE
          ===================================================================== */
-      var currentLang = document.documentElement.lang === "da" ? "da" : "en";
+          var currentLang: "en" | "da" = document.documentElement.lang === "da" ? "da" : "en";
       var lockedStep = 0;
       var recentOpen = RECENT_ROLES.map(function (_, i) { return i === 0; });
       var earlierOpen = EARLIER_ROLES.map(function () { return false; });
       var showEarlierExp = false;
       var showMoreRefs = false;
-      var activeSpecimenIndex = null;
-      var lastDialogTrigger = null;
+      var activeSpecimenIndex: number | null = null;
+      var lastDialogTrigger: HTMLElement | null = null;
 
       var themeBtn = document.getElementById("themeToggle");
       var cycleNodes = document.querySelectorAll(".cycle-node");
@@ -496,7 +496,7 @@
       var moreRefsWrap = document.getElementById("moreRefsWrap");
       var toggleMoreRefs = document.getElementById("toggleMoreRefs");
 
-      var dialog = document.getElementById("specimenDialog");
+      var dialog = document.getElementById("specimenDialog") as HTMLDialogElement | null;
       var dialogMeta = document.getElementById("dialogMeta");
       var dialogTitle = document.getElementById("dialogTitle");
       var dialogBody = document.getElementById("dialogBody");
@@ -506,7 +506,7 @@
          5. FAVICON, THEME & LANGUAGE HELPERS
          ===================================================================== */
       function syncFavicon() {
-        var favicon = document.getElementById("dynamicFavicon");
+        var favicon = document.getElementById("dynamicFavicon") as HTMLLinkElement | null;
         var isDark = document.documentElement.getAttribute("data-theme") === "dark";
         if (favicon) {
           var color = isDark ? "%2395B09F" : "%2324332A";
@@ -520,26 +520,26 @@
         syncFavicon();
       }
 
-      function applyLanguage(lang) {
+      function applyLanguage(lang: string) {
         currentLang = (lang === "da") ? "da" : "en";
         document.documentElement.lang = currentLang;
         try { localStorage.setItem("iz_lang", currentLang); } catch (e) {}
 
-        document.querySelectorAll(".lang-btn").forEach(function (btn) {
+        document.querySelectorAll<HTMLElement>(".lang-btn").forEach(function (btn) {
           btn.setAttribute("aria-pressed", String(btn.dataset.lang === currentLang));
         });
 
         var dict = I18N[currentLang];
         document.title = dict.pageTitle;
 
-        document.querySelectorAll("[data-i18n]").forEach(function (el) {
-          var key = el.dataset.i18n;
-          if (dict[key] !== undefined) el.textContent = dict[key];
+        document.querySelectorAll<HTMLElement>("[data-i18n]").forEach(function (el) {
+          var key = el.dataset.i18n as keyof typeof dict | undefined;
+          if (key && dict[key] !== undefined) el.textContent = dict[key];
         });
 
-        document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
-          var key = el.dataset.i18nAria;
-          if (dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
+        document.querySelectorAll<HTMLElement>("[data-i18n-aria]").forEach(function (el) {
+          var key = el.dataset.i18nAria as keyof typeof dict | undefined;
+          if (key && dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
         });
 
         renderExperienceLists();
@@ -561,16 +561,16 @@
         });
       }
 
-      document.querySelectorAll(".lang-btn").forEach(function (btn) {
+      document.querySelectorAll<HTMLElement>(".lang-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          applyLanguage(btn.dataset.lang);
+          applyLanguage(btn.dataset.lang || "en");
         });
       });
 
       /* =====================================================================
          6. INTERACTIVE 6-STEP SVG TESTING CYCLE
          ===================================================================== */
-      function showStep(index, lock) {
+      function showStep(index: number, lock: boolean) {
         if (lock) lockedStep = index;
         if (dialCount) dialCount.textContent = String(index + 1).padStart(2, "0") + " / 06";
 
@@ -588,7 +588,7 @@
         node.addEventListener("mouseenter", function () { showStep(idx, false); });
         node.addEventListener("mouseleave", function () { showStep(lockedStep, false); });
         node.addEventListener("click", function () { showStep(idx, true); });
-        node.addEventListener("keydown", function (e) {
+        node.addEventListener("keydown", function (e: KeyboardEvent) {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
             showStep(idx, true);
@@ -596,12 +596,12 @@
             e.preventDefault();
             var next = (idx + 1) % 6;
             showStep(next, true);
-            cycleNodes[next].focus();
+            cycleNodes[next]?.focus();
           } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
             e.preventDefault();
             var prev = (idx + 5) % 6;
             showStep(prev, true);
-            cycleNodes[prev].focus();
+            cycleNodes[prev]?.focus();
           }
         });
       });
@@ -609,7 +609,15 @@
       /* =====================================================================
          7. EXPERIENCE ACCORDIONS + SEE MORE / SHOW LESS
          ===================================================================== */
-      function buildExpRow(item, isOpen, onToggle, idPrefix, idx) {
+      type RoleItem = (typeof RECENT_ROLES)[number];
+
+      function buildExpRow(
+        item: RoleItem,
+        isOpen: boolean,
+        onToggle: () => boolean,
+        idPrefix: string,
+        idx: number
+      ) {
         var wrapper = document.createElement("div");
         wrapper.className = "exp-item";
 
@@ -659,7 +667,7 @@
         if (item.tags.length > 0) {
           var tagRow = document.createElement("div");
           tagRow.className = "tag-row";
-          item.tags.forEach(function (t) {
+          item.tags.forEach(function (t: string) {
             var badge = document.createElement("span");
             badge.className = "tag";
             badge.textContent = t;
@@ -686,7 +694,7 @@
         if (recentExpList) {
           recentExpList.textContent = "";
           RECENT_ROLES.forEach(function (item, idx) {
-            recentExpList.appendChild(
+            recentExpList!.appendChild(
               buildExpRow(item, recentOpen[idx], function () {
                 recentOpen[idx] = !recentOpen[idx];
                 return recentOpen[idx];
@@ -698,7 +706,7 @@
         if (earlierExpList) {
           earlierExpList.textContent = "";
           EARLIER_ROLES.forEach(function (item, idx) {
-            earlierExpList.appendChild(
+            earlierExpList!.appendChild(
               buildExpRow(item, earlierOpen[idx], function () {
                 earlierOpen[idx] = !earlierOpen[idx];
                 return earlierOpen[idx];
@@ -764,7 +772,7 @@
       /* =====================================================================
          9. NATIVE <dialog> SPECIMEN VIEWER + FOCUS RESTORATION
          ===================================================================== */
-      function renderDialogContent(index) {
+      function renderDialogContent(index: number) {
         var spec = SPECIMENS[index];
         if (!spec || !dialogMeta || !dialogTitle || !dialogBody) return;
 
@@ -777,8 +785,8 @@
           h4.textContent = currentLang === "en" ? sec.hEn : sec.hDa;
           var p = document.createElement("p");
           p.textContent = currentLang === "en" ? sec.pEn : sec.pDa;
-          dialogBody.appendChild(h4);
-          dialogBody.appendChild(p);
+          dialogBody!.appendChild(h4);
+          dialogBody!.appendChild(p);
         });
 
         if (spec.code) {
@@ -791,7 +799,7 @@
         }
       }
 
-      function openSpecimen(index, triggerEl) {
+      function openSpecimen(index: number, triggerEl: HTMLElement | null) {
         if (!SPECIMENS[index] || !dialog) return;
         activeSpecimenIndex = index;
         lastDialogTrigger = triggerEl || null;
@@ -812,55 +820,50 @@
         }
       }
 
-      document.querySelectorAll("[data-open-specimen]").forEach(function (btn) {
+      document.querySelectorAll<HTMLElement>("[data-open-specimen]").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          openSpecimen(Number(btn.dataset.openSpecimen), btn);
-        });
-      });
-
-      if (dialogClose) {
-        dialogClose.addEventListener("click", closeSpecimen);
-      }
-
-      if (dialog) {
-        dialog.addEventListener("click", function (e) {
-          if (e.target === dialog) closeSpecimen();
-        });
-        dialog.addEventListener("close", function () {
-          activeSpecimenIndex = null;
-          if (lastDialogTrigger && typeof lastDialogTrigger.focus === "function") {
-            lastDialogTrigger.focus();
-          }
-          lastDialogTrigger = null;
-        });
-      }
-
-      /* =====================================================================
-         10. ACTIVE NAV INDICATOR (IntersectionObserver)
-         ===================================================================== */
-      var navLinks = document.querySelectorAll(".nav-link");
-      var observedSections = document.querySelectorAll("main section[id]");
-
-      if ("IntersectionObserver" in window) {
-        var observer = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                var id = entry.target.getAttribute("id");
-                navLinks.forEach(function (link) {
-                  var isActive = link.getAttribute("href") === "#" + id;
-                  if (isActive) link.setAttribute("aria-current", "true");
-                  else link.removeAttribute("aria-current");
-                });
-              }
-            });
-          },
-          { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
-        );
-        observedSections.forEach(function (sec) { observer.observe(sec); });
-      }
-
-      // Initial render
-      syncThemeButton();
-      applyLanguage(currentLang);
-    });
+openSpecimen(Number(btn.dataset.openSpecimen), btn);
+});
+});
+if (dialogClose) {
+dialogClose.addEventListener("click", closeSpecimen);
+}
+if (dialog) {
+dialog.addEventListener("click", function (e) {
+if (e.target === dialog) closeSpecimen();
+});
+dialog.addEventListener("close", function () {
+activeSpecimenIndex = null;
+if (lastDialogTrigger && typeof lastDialogTrigger.focus === "function") {
+lastDialogTrigger.focus();
+}
+lastDialogTrigger = null;
+});
+}
+/* =====================================================================
+10. ACTIVE NAV INDICATOR (IntersectionObserver)
+===================================================================== */
+var navLinks = document.querySelectorAll(".nav-link");
+var observedSections = document.querySelectorAll("main section[id]");
+if ("IntersectionObserver" in window) {
+var observer = new IntersectionObserver(
+function (entries) {
+entries.forEach(function (entry) {
+if (entry.isIntersecting) {
+var id = entry.target.getAttribute("id");
+navLinks.forEach(function (link) {
+var isActive = link.getAttribute("href") === "#" + id;
+if (isActive) link.setAttribute("aria-current", "true");
+else link.removeAttribute("aria-current");
+});
+}
+});
+},
+{ rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+);
+observedSections.forEach(function (sec) { observer.observe(sec); });
+}
+// Initial render
+syncThemeButton();
+applyLanguage(currentLang);
+});
