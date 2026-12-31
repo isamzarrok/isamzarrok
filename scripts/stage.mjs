@@ -23,7 +23,7 @@ for (const entry of entries) {
 }
 
 // Optional static root files if present
-const optionalEntries = ["404.html", "robots.txt", "sitemap.xml"];
+const optionalEntries = ["404.html", "robots.txt", "sitemap.xml", "assets"];
 for (const entry of optionalEntries) {
   const src = path.join(rootDir, entry);
   if (fs.existsSync(src)) {

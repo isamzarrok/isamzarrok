@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found | Isam Zarrok</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" id="themeColor" content="#F4F2EC">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='10' width='16' height='16' fill='%2324332A'/%3E%3Cpolygon points='6,46 22,30 22,68 68,26 32,26 48,10 92,10 92,26 24,90 6,90' fill='%2324332A'/%3E%3Cpolygon points='44,90 60,74 92,74 92,90' fill='%2324332A'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("iz_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = (savedTheme === "dark" || savedTheme === "light") ? savedTheme : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        var tc = document.getElementById("themeColor");
+        if (tc) tc.setAttribute("content", theme === "dark" ? "#141715" : "#F4F2EC");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main id="main" class="section" style="border-top:none; min-height:100vh; display:flex; align-items:center;">
+    <div class="container" style="max-width:640px;">
+      <a href="/" class="brand" aria-label="Isam Zarrok Home" style="margin-bottom:2rem; display:inline-flex;">
+        <svg class="brand-logo" viewBox="0 0 100 100" width="44" height="40" aria-hidden="true">
+          <rect x="6" y="10" width="16" height="16" fill="currentColor"/>
+          <polygon points="6,46 22,30 22,68 68,26 32,26 48,10 92,10 92,26 24,90 6,90" fill="currentColor"/>
+          <polygon points="44,90 60,74 92,74 92,90" fill="currentColor"/>
+        </svg>
+      </a>
+      <p class="eyebrow" style="margin:0 0 0.75rem;">404 · NOT FOUND</p>
+      <h1 class="hero-title" style="font-size:clamp(2rem, 4.5vw, 3rem); margin:0 0 1rem;">This page doesn&rsquo;t exist.</h1>
+      <p class="hero-intro" style="margin:0 0 2rem;">The link may be outdated or mistyped. Head back to the portfolio to explore selected QA specimens, experience, and contact details.</p>
+      <a href="/" class="btn btn-primary">Back to portfolio &rarr;</a>
+    </div>
+  </main>
+</body>
+</html>
