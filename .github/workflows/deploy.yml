@@ -26,13 +26,14 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '24'
+          cache: 'npm'
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Compile TypeScript
-        run: npm run build
+      - name: Compile TypeScript and stage Pages artifact
+        run: npm run build:pages
 
       - name: Typecheck Cypress suite
         run: npm run typecheck:cypress
@@ -47,7 +48,7 @@ jobs:
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: 'dist'
 
   deploy:
     if: github.event_name != 'pull_request'

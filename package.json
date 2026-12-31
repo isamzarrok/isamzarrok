@@ -2,9 +2,10 @@
   "name": "isamzarrok",
   "version": "2.0.0",
   "description": "Isam Zarrok - Senior QA & Test Automation Engineer portfolio",
-  "private": false,
+  "private": true,
   "scripts": {
     "build": "tsc",
+    "build:pages": "npm run build && node scripts/stage.mjs",
     "dev": "tsc --watch",
     "serve": "node scripts/serve.mjs",
     "typecheck:cypress": "tsc -p cypress/tsconfig.json --noEmit",
