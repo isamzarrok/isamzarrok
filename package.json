@@ -5,9 +5,18 @@
   "private": false,
   "scripts": {
     "build": "tsc",
-    "dev": "tsc --watch"
+    "dev": "tsc --watch",
+    "serve": "node scripts/serve.mjs",
+    "typecheck:cypress": "tsc -p cypress/tsconfig.json --noEmit",
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "test:e2e": "start-server-and-test serve http://127.0.0.1:4173 cy:run"
   },
   "devDependencies": {
+    "axe-core": "^4.14.1",
+    "cypress": "^13.17.0",
+    "cypress-axe": "^1.7.0",
+    "start-server-and-test": "^3.0.14",
     "typescript": "^5.4.0"
   }
 }

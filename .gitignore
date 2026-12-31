@@ -26,3 +26,7 @@ Thumbs.db
 # Compiled TypeScript output
 js/app.js
 js/app.js.map
+
+# Cypress artifacts
+cypress/screenshots/
+cypress/videos/
