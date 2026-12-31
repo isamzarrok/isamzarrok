@@ -981,26 +981,6 @@
     /* =====================================================================
        SECTION 07 · CONTACT & FOOTER
        ===================================================================== */
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.38rem 0.9rem;
-      border-radius: var(--radius-pill);
-      background: var(--pill-bg);
-      border: 1px solid var(--pill-border);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text);
-      margin-bottom: 1.1rem;
-    }
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      flex-shrink: 0;
-    }
     .contact-text {
       margin: 0 0 1.45rem;
       font-size: 1rem;

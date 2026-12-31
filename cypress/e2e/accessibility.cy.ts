@@ -80,10 +80,15 @@ describe("Accessibility & interactive smoke tests (WCAG 2.2 AA)", () => {
     cy.get("html").should("have.attr", "lang", "da");
     cy.get('.cycle-node[data-step="0"]').should("have.attr", "aria-label", "01 Ramme");
     cy.get("#navToggle").should("have.attr", "aria-label", "Åbn navigationsmenu");
+    cy.get(".status-pill").should("not.exist");
+    cy.get('[data-i18n="contactLinkedIn"]').should("have.text", "Forbind");
+    cy.get('[data-i18n="contactGitHub"]').should("have.text", "Se mit arbejde");
 
     cy.get('.lang-btn[data-lang="en"]').click();
     cy.get("html").should("have.attr", "lang", "en");
     cy.get('.cycle-node[data-step="0"]').should("have.attr", "aria-label", "01 Frame");
+    cy.get('[data-i18n="contactLinkedIn"]').should("have.text", "Connect");
+    cy.get('[data-i18n="contactGitHub"]').should("have.text", "See my work");
   });
 
   it("updates cycle panels, aria-hidden, and live region on lock and keyboard nav", () => {
