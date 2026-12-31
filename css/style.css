@@ -67,7 +67,19 @@
       transition: background-color var(--transition), color var(--transition);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
-      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     .skip-link {
@@ -239,6 +251,24 @@
       background: var(--surface);
       transform: rotate(15deg);
     }
+
+    .nav-toggle {
+      display: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+    .nav-toggle:hover { background: var(--surface); }
+    .nav-toggle .icon-close { display: none; }
+    .nav-toggle[aria-expanded="true"] .icon-menu { display: none; }
+    .nav-toggle[aria-expanded="true"] .icon-close { display: block; }
 
     /* =====================================================================
        BUTTONS & ICONS
@@ -1043,7 +1073,34 @@
        ===================================================================== */
     @media (max-width: 980px) {
       .header-inner { grid-template-columns: auto auto; justify-content: space-between; }
-      .main-nav { display: none; }
+      .nav-toggle { display: inline-flex; }
+      .main-nav {
+        display: none;
+        position: absolute;
+        top: var(--header-h);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        padding: 0.5rem 1.5rem 1rem;
+        box-shadow: var(--shadow-soft);
+      }
+      .main-nav.is-open { display: flex; }
+      .main-nav .nav-link {
+        padding: 0.7rem 0.25rem;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.95rem;
+      }
+      .main-nav .nav-link:last-child { border-bottom: none; }
+      .main-nav .nav-link[aria-current="true"]::after {
+        left: auto;
+        right: 0.25rem;
+        bottom: 50%;
+        transform: translateY(50%);
+      }
       .hero-grid, .section-grid { grid-template-columns: 1fr; gap: 2rem; }
       .section-head { position: static; }
       .ref-grid { grid-template-columns: 1fr 1fr; }

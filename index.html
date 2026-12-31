@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Isam Zarrok | Senior QA &amp; Test Automation Engineer</title>
   <meta name="description" content="Senior QA &amp; Test Automation Engineer in Copenhagen, DK. Turning risk and behavior into clear evidence.">
-  <meta name="theme-color" content="#F4F2EC" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141715" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" id="themeColor" content="#F4F2EC">
   <!-- Dynamic favicon synced from the single-source-of-truth IZ monogram -->
   <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='10' width='16' height='16' fill='%2324332A'/%3E%3Cpolygon points='6,46 22,30 22,68 68,26 32,26 48,10 92,10 92,26 24,90 6,90' fill='%2324332A'/%3E%3Cpolygon points='44,90 60,74 92,74 92,90' fill='%2324332A'/%3E%3C/svg%3E">
 
@@ -18,6 +17,8 @@
         var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
         var theme = (savedTheme === "dark" || savedTheme === "light") ? savedTheme : (prefersDark ? "dark" : "light");
         document.documentElement.setAttribute("data-theme", theme);
+        var tc = document.getElementById("themeColor");
+        if (tc) tc.setAttribute("content", theme === "dark" ? "#141715" : "#F4F2EC");
 
         var savedLang = localStorage.getItem("iz_lang");
         var lang = (savedLang === "da" || savedLang === "en") ? savedLang : "en";
@@ -54,7 +55,7 @@
         </svg>
       </a>
 
-      <nav class="main-nav" aria-label="Primary navigation" data-i18n-aria="navAria">
+      <nav id="mainNav" class="main-nav" aria-label="Primary navigation" data-i18n-aria="navAria">
         <a href="#about" class="nav-link" data-i18n="navAbout">About</a>
         <a href="#approach" class="nav-link" data-i18n="navApproach">Approach</a>
         <a href="#work" class="nav-link" data-i18n="navWork">Work</a>
@@ -72,6 +73,17 @@
         <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle dark mode" data-i18n-aria="themeAria" aria-pressed="false">
           <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
             <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+          </svg>
+        </button>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
+          <svg class="icon-svg icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+          <svg class="icon-svg icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
           </svg>
         </button>
       </div>
@@ -129,7 +141,7 @@
               <text x="180" y="186" text-anchor="middle" class="cycle-center-sub" data-i18n="dialSub">art · science</text>
               <text x="180" y="204" text-anchor="middle" class="cycle-center-count" id="dialCount">01 / 06</text>
 
-              <g class="cycle-node is-active" data-step="0" tabindex="0" role="button" aria-pressed="true" aria-label="01 Frame">
+              <g class="cycle-node is-active" data-step="0" tabindex="0" role="button" aria-pressed="true" aria-label="01 Frame" data-i18n-aria="step0Aria">
                 <circle class="node-focus" cx="180" cy="72" r="18"/>
                 <circle class="node-bg" cx="180" cy="72" r="12"/>
                 <circle class="node-core" cx="180" cy="72" r="4"/>
@@ -137,7 +149,7 @@
                 <text x="180" y="54" text-anchor="middle" class="node-label" data-i18n="step0Label">Frame</text>
               </g>
 
-              <g class="cycle-node" data-step="1" tabindex="0" role="button" aria-pressed="false" aria-label="02 Model">
+              <g class="cycle-node" data-step="1" tabindex="0" role="button" aria-pressed="false" aria-label="02 Model" data-i18n-aria="step1Aria">
                 <circle class="node-focus" cx="274" cy="126" r="18"/>
                 <circle class="node-bg" cx="274" cy="126" r="12"/>
                 <circle class="node-core" cx="274" cy="126" r="4"/>
@@ -145,7 +157,7 @@
                 <text x="302" y="135" text-anchor="start" class="node-label" data-i18n="step1Label">Model</text>
               </g>
 
-              <g class="cycle-node" data-step="2" tabindex="0" role="button" aria-pressed="false" aria-label="03 Explore">
+              <g class="cycle-node" data-step="2" tabindex="0" role="button" aria-pressed="false" aria-label="03 Explore" data-i18n-aria="step2Aria">
                 <circle class="node-focus" cx="274" cy="234" r="18"/>
                 <circle class="node-bg" cx="274" cy="234" r="12"/>
                 <circle class="node-core" cx="274" cy="234" r="4"/>
@@ -153,7 +165,7 @@
                 <text x="302" y="243" text-anchor="start" class="node-label" data-i18n="step2Label">Explore</text>
               </g>
 
-              <g class="cycle-node" data-step="3" tabindex="0" role="button" aria-pressed="false" aria-label="04 Experiment">
+              <g class="cycle-node" data-step="3" tabindex="0" role="button" aria-pressed="false" aria-label="04 Experiment" data-i18n-aria="step3Aria">
                 <circle class="node-focus" cx="180" cy="288" r="18"/>
                 <circle class="node-bg" cx="180" cy="288" r="12"/>
                 <circle class="node-core" cx="180" cy="288" r="4"/>
@@ -161,7 +173,7 @@
                 <text x="180" y="331" text-anchor="middle" class="node-label" data-i18n="step3Label">Experiment</text>
               </g>
 
-              <g class="cycle-node" data-step="4" tabindex="0" role="button" aria-pressed="false" aria-label="05 Check">
+              <g class="cycle-node" data-step="4" tabindex="0" role="button" aria-pressed="false" aria-label="05 Check" data-i18n-aria="step4Aria">
                 <circle class="node-focus" cx="86" cy="234" r="18"/>
                 <circle class="node-bg" cx="86" cy="234" r="12"/>
                 <circle class="node-core" cx="86" cy="234" r="4"/>
@@ -169,7 +181,7 @@
                 <text x="58" y="243" text-anchor="end" class="node-label" data-i18n="step4Label">Check</text>
               </g>
 
-              <g class="cycle-node" data-step="5" tabindex="0" role="button" aria-pressed="false" aria-label="06 Report">
+              <g class="cycle-node" data-step="5" tabindex="0" role="button" aria-pressed="false" aria-label="06 Report" data-i18n-aria="step5Aria">
                 <circle class="node-focus" cx="86" cy="126" r="18"/>
                 <circle class="node-bg" cx="86" cy="126" r="12"/>
                 <circle class="node-core" cx="86" cy="126" r="4"/>
@@ -179,38 +191,39 @@
             </svg>
           </div>
 
-          <div class="cycle-panel-stack" aria-live="polite">
-            <div class="cycle-panel is-visible" data-panel="0">
+          <div class="cycle-panel-stack">
+            <div class="cycle-panel is-visible" data-panel="0" aria-hidden="false">
               <span class="eyebrow" data-i18n="step0Cat">01 · CONTEXT</span>
               <h2 class="cycle-panel-title" data-i18n="step0Title">Frame</h2>
               <p class="cycle-panel-desc" data-i18n="step0Desc">Clarify the mission, users, and immediate risks so testing follows context rather than rigid scripts.</p>
             </div>
-            <div class="cycle-panel" data-panel="1">
+            <div class="cycle-panel" data-panel="1" aria-hidden="true">
               <span class="eyebrow" data-i18n="step1Cat">02 · STRUCTURE</span>
               <h2 class="cycle-panel-title" data-i18n="step1Title">Model</h2>
               <p class="cycle-panel-desc" data-i18n="step1Desc">Map data flows, integrations, boundaries, and state transitions to surface blind spots before release.</p>
             </div>
-            <div class="cycle-panel" data-panel="2">
+            <div class="cycle-panel" data-panel="2" aria-hidden="true">
               <span class="eyebrow" data-i18n="step2Cat">03 · INVESTIGATION</span>
               <h2 class="cycle-panel-title" data-i18n="step2Title">Explore</h2>
               <p class="cycle-panel-desc" data-i18n="step2Desc">Time-boxed charters let human curiosity probe accessibility, edge cases, and unexpected user flows.</p>
             </div>
-            <div class="cycle-panel" data-panel="3">
+            <div class="cycle-panel" data-panel="3" aria-hidden="true">
               <span class="eyebrow" data-i18n="step3Cat">04 · PROBES</span>
               <h2 class="cycle-panel-title" data-i18n="step3Title">Experiment</h2>
               <p class="cycle-panel-desc" data-i18n="step3Desc">Rapid hypotheses test how the system bends under invalid inputs, latency, and fragile seams.</p>
             </div>
-            <div class="cycle-panel" data-panel="4">
+            <div class="cycle-panel" data-panel="4" aria-hidden="true">
               <span class="eyebrow" data-i18n="step4Cat">05 · AUTOMATION</span>
               <h2 class="cycle-panel-title" data-i18n="step4Title">Check</h2>
               <p class="cycle-panel-desc" data-i18n="step4Desc">Focused API and UI checks run in CI to catch regressions fast while humans explore deeper risks.</p>
             </div>
-            <div class="cycle-panel" data-panel="5">
+            <div class="cycle-panel" data-panel="5" aria-hidden="true">
               <span class="eyebrow" data-i18n="step5Cat">06 · EVIDENCE</span>
               <h2 class="cycle-panel-title" data-i18n="step5Title">Report</h2>
               <p class="cycle-panel-desc" data-i18n="step5Desc">Risk-framed findings and reproducible traces help leads decide what to fix and when to ship.</p>
             </div>
           </div>
+          <p class="sr-only" id="cycleLive" aria-live="polite"></p>
 
           <p class="cycle-hint" data-i18n="cycleHint">Click a step to lock · Hover to preview</p>
         </div>

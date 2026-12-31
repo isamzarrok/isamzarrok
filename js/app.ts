@@ -12,7 +12,15 @@
           navAria: "Primary navigation",
           langGroupAria: "Language switch",
           themeAria: "Toggle dark mode",
+          menuOpenAria: "Open navigation menu",
+          menuCloseAria: "Close navigation menu",
           cycleAria: "Interactive 6-step testing cycle",
+          step0Aria: "01 Frame",
+          step1Aria: "02 Model",
+          step2Aria: "03 Explore",
+          step3Aria: "04 Experiment",
+          step4Aria: "05 Check",
+          step5Aria: "06 Report",
           dialogCloseAria: "Close specimen viewer",
           navAbout: "About",
           navApproach: "Approach",
@@ -162,7 +170,15 @@
           navAria: "Primær navigation",
           langGroupAria: "Sprogskift",
           themeAria: "Skift mørkt tema",
+          menuOpenAria: "Åbn navigationsmenu",
+          menuCloseAria: "Luk navigationsmenu",
           cycleAria: "Interaktiv 6-trins testcyklus",
+          step0Aria: "01 Ramme",
+          step1Aria: "02 Model",
+          step2Aria: "03 Udforsk",
+          step3Aria: "04 Eksperimentér",
+          step4Aria: "05 Tjek",
+          step5Aria: "06 Rapportér",
           dialogCloseAria: "Luk eksempelvisning",
           navAbout: "Om",
           navApproach: "Tilgang",
@@ -468,8 +484,12 @@
       var lastDialogTrigger: HTMLElement | null = null;
 
       var themeBtn = document.getElementById("themeToggle");
+      var siteHeader = document.querySelector(".site-header");
+      var mainNav = document.getElementById("mainNav");
+      var navToggle = document.getElementById("navToggle");
       var cycleNodes = document.querySelectorAll<HTMLElement>(".cycle-node");
       var cyclePanels = document.querySelectorAll(".cycle-panel");
+      var cycleLive = document.getElementById("cycleLive");
       var dialCount = document.getElementById("dialCount");
 
       var recentExpList = document.getElementById("recentExpList");
@@ -502,7 +522,23 @@
       function syncThemeButton() {
         var isDark = document.documentElement.getAttribute("data-theme") === "dark";
         if (themeBtn) themeBtn.setAttribute("aria-pressed", String(isDark));
+        var themeColor = document.getElementById("themeColor");
+        if (themeColor) themeColor.setAttribute("content", isDark ? "#141715" : "#F4F2EC");
         syncFavicon();
+      }
+
+      function syncNavToggleLabel() {
+        if (!navToggle) return;
+        var isOpen = navToggle.getAttribute("aria-expanded") === "true";
+        navToggle.setAttribute("aria-label", isOpen ? I18N[currentLang].menuCloseAria : I18N[currentLang].menuOpenAria);
+      }
+
+      function setMobileNavOpen(open: boolean, returnFocus?: boolean) {
+        if (!navToggle || !mainNav) return;
+        navToggle.setAttribute("aria-expanded", String(open));
+        mainNav.classList.toggle("is-open", open);
+        syncNavToggleLabel();
+        if (!open && returnFocus) navToggle.focus();
       }
 
       function applyLanguage(lang: string) {
@@ -522,11 +558,12 @@
           if (key && dict[key] !== undefined) el.textContent = dict[key];
         });
 
-        document.querySelectorAll<HTMLElement>("[data-i18n-aria]").forEach(function (el) {
-          var key = el.dataset.i18nAria as keyof typeof dict | undefined;
+        document.querySelectorAll<Element>("[data-i18n-aria]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n-aria") as keyof typeof dict | null;
           if (key && dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
         });
 
+        syncNavToggleLabel();
         renderExperienceLists();
         updateExpButtons();
         updateRefsButton();
@@ -552,6 +589,32 @@
         });
       });
 
+      if (navToggle && mainNav) {
+        navToggle.addEventListener("click", function () {
+          var isOpen = navToggle!.getAttribute("aria-expanded") === "true";
+          setMobileNavOpen(!isOpen);
+        });
+        mainNav.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            setMobileNavOpen(false);
+          });
+        });
+        document.addEventListener("keydown", function (e: KeyboardEvent) {
+          if (e.key === "Escape" && navToggle!.getAttribute("aria-expanded") === "true") {
+            setMobileNavOpen(false, true);
+          }
+        });
+        document.addEventListener("click", function (e: MouseEvent) {
+          if (
+            navToggle!.getAttribute("aria-expanded") === "true" &&
+            siteHeader &&
+            !siteHeader.contains(e.target as Node)
+          ) {
+            setMobileNavOpen(false);
+          }
+        });
+      }
+
       /* =====================================================================
          6. INTERACTIVE 6-STEP SVG TESTING CYCLE
          ===================================================================== */
@@ -564,8 +627,17 @@
           if (lock) node.setAttribute("aria-pressed", String(i === lockedStep));
         });
         cyclePanels.forEach(function (panel, i) {
-          panel.classList.toggle("is-visible", i === index);
+          var isVisible = i === index;
+          panel.classList.toggle("is-visible", isVisible);
+          panel.setAttribute("aria-hidden", String(!isVisible));
         });
+        if (lock && cycleLive) {
+          var dict = I18N[currentLang];
+          var catKey = ("step" + index + "Cat") as keyof typeof dict;
+          var titleKey = ("step" + index + "Title") as keyof typeof dict;
+          var descKey = ("step" + index + "Desc") as keyof typeof dict;
+          cycleLive.textContent = dict[catKey] + " — " + dict[titleKey] + ": " + dict[descKey];
+        }
       }
       cycleNodes.forEach(function (el) {
         var node = el as HTMLElement;
