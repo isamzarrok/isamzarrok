@@ -33,7 +33,8 @@ isamzarrok.github.io/
 │   └── stage.mjs                  # Stages runtime assets into dist/ for GitHub Pages
 ├── cypress/
 │   ├── e2e/
-│   │   └── accessibility.cy.ts    # WCAG 2.2 AA matrix (axe-core) & interactive smoke checks
+│   │   ├── accessibility.cy.ts    # WCAG 2.2 AA matrix (axe-core) & a11y smoke checks
+│   │   └── critical-flows.cy.ts   # SEO, persistence, accordions, dialog, cycle & link checks
 │   ├── support/
 │   │   └── e2e.ts                 # Registers cypress-axe commands
 │   └── tsconfig.json              # Strict TypeScript config for Cypress tests
